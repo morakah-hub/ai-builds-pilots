@@ -16,6 +16,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
+renderer.autoClear = false;
 
 const world = createWorld(renderer);
 const { scene } = world;
@@ -374,6 +375,9 @@ function animate(ts) {
 
   const fullW = stageWrap.clientWidth;
   const fullH = Math.max(520, stageWrap.clientHeight);
+  if (canvas.width !== Math.round(fullW * renderer.getPixelRatio()) || canvas.height !== Math.round(fullH * renderer.getPixelRatio())) {
+    resize();
+  }
 
   if (ghosts.length) {
     if (playing) {
@@ -434,14 +438,15 @@ function animate(ts) {
     // 1. Render full main 3D viewport
     renderer.setScissorTest(false);
     renderer.setViewport(0, 0, fullW, fullH);
+    renderer.clear(true, true, true);
     world.update(camera, lead.position, [0, 0, 0], ts / 1000);
     renderer.render(scene, camera);
 
     // 2. Render LIVE 3D Nose Camera feed directly inside the PiP viewport box!
-    const stageRect = stageWrap.getBoundingClientRect();
+    const canvasRect = canvas.getBoundingClientRect();
     const pipRect = camViewport.getBoundingClientRect();
-    const vx = Math.round(pipRect.left - stageRect.left);
-    const vy = Math.round(stageRect.bottom - pipRect.bottom);
+    const vx = Math.round(pipRect.left - canvasRect.left);
+    const vy = Math.round(canvasRect.bottom - pipRect.bottom);
     const vw = Math.round(pipRect.width);
     const vh = Math.round(pipRect.height);
 
@@ -461,7 +466,7 @@ function animate(ts) {
       renderer.setScissorTest(true);
       renderer.setViewport(vx, vy, vw, vh);
       renderer.setScissor(vx, vy, vw, vh);
-      renderer.clearDepth();
+      renderer.clear(true, true, true);
       world.update(noseCam, lead.position, [0, 0, 0], ts / 1000);
       renderer.render(scene, noseCam);
       renderer.setScissorTest(false);
