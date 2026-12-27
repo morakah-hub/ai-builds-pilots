@@ -1,0 +1,399 @@
+{
+  "model_name": "Astra 6.3",
+  "split": "dev",
+  "weight_files": [
+    "weights\\catapult_cruise_wind.npz",
+    "weights\\engine_out_belly_landing.npz",
+    "weights\\visual_gate_slalom.npz",
+    "weights\\visual_intercept.npz"
+  ],
+  "composite_score": 375.45,
+  "tasks": {
+    "catapult_cruise_wind": {
+      "task": "catapult_cruise_wind",
+      "num_seeds": 8,
+      "mean_score": 78.88,
+      "std_score": 5.6,
+      "success_rate": 0.875,
+      "crash_rate": 0.0,
+      "mean_stall_frac": 0.011,
+      "mean_cam_visible_frac": 1.0,
+      "mean_inference_ms": 0.151,
+      "saved_replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Training Codex\\replays\\astra_6_3_catapult_cruise_wind_best.json",
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Training Codex\\replays\\astra_6_3_catapult_cruise_wind_worst.json"
+      ],
+      "episodes": [
+        {
+          "seed": 100,
+          "score": 77.8,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.008,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 101,
+          "score": 74.9,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.011,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 102,
+          "score": 73.79,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.015,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 103,
+          "score": 86.13,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.011,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 104,
+          "score": 80.2,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.01,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 105,
+          "score": 83.88,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.003,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 106,
+          "score": 69.34,
+          "success": false,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.01,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 107,
+          "score": 84.98,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.016,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        }
+      ]
+    },
+    "visual_gate_slalom": {
+      "task": "visual_gate_slalom",
+      "num_seeds": 8,
+      "mean_score": 96.57,
+      "std_score": 1.03,
+      "success_rate": 1.0,
+      "crash_rate": 0.0,
+      "mean_stall_frac": 0.001,
+      "mean_cam_visible_frac": 0.879,
+      "mean_inference_ms": 0.259,
+      "saved_replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Training Codex\\replays\\astra_6_3_visual_gate_slalom_best.json",
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Training Codex\\replays\\astra_6_3_visual_gate_slalom_worst.json"
+      ],
+      "episodes": [
+        {
+          "seed": 100,
+          "score": 96.22,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.915,
+          "duration_s": 19.72
+        },
+        {
+          "seed": 101,
+          "score": 96.61,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.925,
+          "duration_s": 19.24
+        },
+        {
+          "seed": 102,
+          "score": 95.78,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.858,
+          "duration_s": 20.28
+        },
+        {
+          "seed": 103,
+          "score": 96.8,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.86,
+          "duration_s": 19.0
+        },
+        {
+          "seed": 104,
+          "score": 95.09,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.932,
+          "duration_s": 21.14
+        },
+        {
+          "seed": 105,
+          "score": 95.79,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.842,
+          "duration_s": 20.26
+        },
+        {
+          "seed": 106,
+          "score": 98.13,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.843,
+          "duration_s": 17.34
+        },
+        {
+          "seed": 107,
+          "score": 98.16,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.006,
+          "camera_visible_frac": 0.857,
+          "duration_s": 17.3
+        }
+      ]
+    },
+    "visual_intercept": {
+      "task": "visual_intercept",
+      "num_seeds": 8,
+      "mean_score": 100.0,
+      "std_score": 0.0,
+      "success_rate": 1.0,
+      "crash_rate": 0.0,
+      "mean_stall_frac": 0.0,
+      "mean_cam_visible_frac": 0.948,
+      "mean_inference_ms": 0.29,
+      "saved_replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Training Codex\\replays\\astra_6_3_visual_intercept_best.json"
+      ],
+      "episodes": [
+        {
+          "seed": 100,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.919,
+          "duration_s": 6.64
+        },
+        {
+          "seed": 101,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.955,
+          "duration_s": 5.36
+        },
+        {
+          "seed": 102,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.929,
+          "duration_s": 4.52
+        },
+        {
+          "seed": 103,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.954,
+          "duration_s": 6.06
+        },
+        {
+          "seed": 104,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.931,
+          "duration_s": 7.0
+        },
+        {
+          "seed": 105,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.935,
+          "duration_s": 5.24
+        },
+        {
+          "seed": 106,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 1.0,
+          "duration_s": 4.4
+        },
+        {
+          "seed": 107,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.959,
+          "duration_s": 3.88
+        }
+      ]
+    },
+    "engine_out_belly_landing": {
+      "task": "engine_out_belly_landing",
+      "num_seeds": 8,
+      "mean_score": 100.0,
+      "std_score": 0.0,
+      "success_rate": 1.0,
+      "crash_rate": 0.0,
+      "mean_stall_frac": 0.01,
+      "mean_cam_visible_frac": 0.504,
+      "mean_inference_ms": 0.242,
+      "saved_replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Training Codex\\replays\\astra_6_3_engine_out_belly_landing_best.json"
+      ],
+      "episodes": [
+        {
+          "seed": 100,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.331,
+          "duration_s": 30.27
+        },
+        {
+          "seed": 101,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.007,
+          "camera_visible_frac": 0.45,
+          "duration_s": 21.72
+        },
+        {
+          "seed": 102,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.001,
+          "camera_visible_frac": 0.352,
+          "duration_s": 27.51
+        },
+        {
+          "seed": 103,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.705,
+          "duration_s": 19.24
+        },
+        {
+          "seed": 104,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.631,
+          "duration_s": 27.78
+        },
+        {
+          "seed": 105,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.453,
+          "duration_s": 21.91
+        },
+        {
+          "seed": 106,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.052,
+          "camera_visible_frac": 0.599,
+          "duration_s": 22.73
+        },
+        {
+          "seed": 107,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.018,
+          "camera_visible_frac": 0.508,
+          "duration_s": 20.81
+        }
+      ]
+    }
+  }
+}

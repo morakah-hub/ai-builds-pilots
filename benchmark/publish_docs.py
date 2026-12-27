@@ -1,4 +1,4 @@
-"""Sync latest leaderboard.json and curated replays into docs/data/ for GitHub Pages."""
+"""Sync latest leaderboard.json and curated same-seed replays into docs/data/ for GitHub Pages."""
 from __future__ import annotations
 
 import json
@@ -31,7 +31,7 @@ def main() -> None:
     DOCS_DATA.mkdir(parents=True, exist_ok=True)
     DOCS_REPLAYS.mkdir(parents=True, exist_ok=True)
 
-    # Copy official leaderboard (or preview if final not run yet)
+    # Copy official leaderboard
     for cand in (ROOT / "results" / "leaderboard.json", ROOT / "results_neon_preview" / "leaderboard.json"):
         if cand.exists():
             shutil.copy2(cand, DOCS_DATA / "leaderboard.json")
@@ -39,58 +39,59 @@ def main() -> None:
 
     presets = []
 
-    # 1. Head-to-head best test flights per task
+    # 1. 1v1 Visual Dogfight Rounds first (crowd favorite!)
+    dogfight_rounds = [
+        ("dogfight_gemini_neon_vs_astra_6_3_s5000", "1v1 Visual Dogfight · Round 1 (Neon Wins @ 12.6s)", "Zero-shot Task 3 policies hunting via 66° Nose Camera only"),
+        ("dogfight_gemini_neon_vs_astra_6_3_s5001", "1v1 Visual Dogfight · Round 2 (Astra Wins @ 23.1s)", "Zero-shot Task 3 policies · Overall series: Neon 3–1–2"),
+    ]
+    for prefix, title, sub in dogfight_rounds:
+        ua = _copy_if(SIM_REPLAYS / f"{prefix}_A.json", f"{prefix}_A.json")
+        ub = _copy_if(SIM_REPLAYS / f"{prefix}_B.json", f"{prefix}_B.json")
+        if ua and ub:
+            presets.append({
+                "title": title,
+                "subtitle": sub,
+                "files": [
+                    {"label": "Gemini Neon (PPO-GRU)", "url": ua},
+                    {"label": "Astra 6.3 V2 (ES-GRU)", "url": ub},
+                ],
+            })
+
+    # 2. Same-Seed (Seed 100) Head-to-Head Comparisons across all 4 tasks
     for task_key, task_title in TASKS:
         files = []
-        neon_best = SIM_REPLAYS / f"gemini_neon_{task_key}_best.json"
-        if not neon_best.exists():
-            neon_best = ROOT / "Training Antigravity" / "progression_replays" / f"gemini_neon_{task_key}_final.json"
-        u = _copy_if(neon_best, f"neon_{task_key}_best.json")
-        if u:
-            files.append({"label": "Gemini Neon (GRU)", "url": u})
-
-        astra_best = SIM_REPLAYS / f"astra_6_3_{task_key}_best.json"
-        if not astra_best.exists():
-            astra_best = ROOT / "Training Codex" / "progression_replays" / f"astra_6_3_{task_key}_final.json"
-        u2 = _copy_if(astra_best, f"astra_{task_key}_best.json")
+        neon_s100 = ROOT / "Training Antigravity" / "progression_replays" / f"gemini_neon_{task_key}_final.json"
+        astra_s100 = ROOT / "Training Codex" / "progression_replays" / f"astra_6_3_{task_key}_final.json"
+        u1 = _copy_if(neon_s100, f"h2h_neon_{task_key}_s100.json")
+        u2 = _copy_if(astra_s100, f"h2h_astra_{task_key}_s100.json")
+        if u1:
+            files.append({"label": "Gemini Neon (PPO-GRU)", "url": u1})
         if u2:
-            files.append({"label": "Astra 6.3", "url": u2})
-
+            files.append({"label": "Astra 6.3 V2 (ES-GRU)", "url": u2})
         if files:
             presets.append({
-                "title": task_title,
-                "subtitle": "Side-by-side head-to-head comparison" if len(files) > 1 else "Gemini Neon trained Residual-GRU",
+                "title": f"H2H · {task_title}",
+                "subtitle": "Same seed (100) head-to-head in identical wind & gates/target",
                 "files": files,
             })
 
-    # 2. Gemini Neon Early -> Mid -> Final progression on Task 4 & Task 3
-    for task_key, label in (("engine_out_belly_landing", "Engine-Out Landing"), ("visual_intercept", "Visual Intercept")):
+    # 3. Learning Progression (Early -> Mid -> Final) on Boss Level & Visual Intercept
+    for model_slug, folder, pretty in (
+        ("gemini_neon", "Training Antigravity", "Gemini Neon"),
+        ("astra_6_3", "Training Codex", "Astra 6.3 V2"),
+    ):
         files = []
-        for stage, nice in (("early", "Early (Untrained)"), ("mid", "Mid (DAgger)"), ("final", "Final (PPO)")):
-            p = ROOT / "Training Antigravity" / "progression_replays" / f"gemini_neon_{task_key}_{stage}.json"
-            u = _copy_if(p, f"neon_{task_key}_{stage}.json")
+        for stage, nice in (("early", "Early (Untrained)"), ("mid", "Mid (Imitation)"), ("final", "Final (RL/ES)")):
+            p = ROOT / folder / "progression_replays" / f"{model_slug}_engine_out_belly_landing_{stage}.json"
+            u = _copy_if(p, f"prog_{model_slug}_boss_{stage}.json")
             if u:
                 files.append({"label": nice, "url": u})
         if len(files) >= 2:
             presets.append({
-                "title": f"Learning Progression: {label}",
-                "subtitle": "Gemini Neon Early -> Mid -> Final checkpoints (Seed 100)",
+                "title": f"Progression: {pretty} on Boss Level",
+                "subtitle": "Early crash -> Mid -> Final engine-out belly landing (Seed 100)",
                 "files": files,
             })
-
-    # 3. 1v1 Dogfight if present
-    for p_a in sorted(SIM_REPLAYS.glob("dogfight_*_A.json")):
-        p_b = p_a.with_name(p_a.name.replace("_A.json", "_B.json"))
-        if p_b.exists():
-            ua = _copy_if(p_a, p_a.name)
-            ub = _copy_if(p_b, p_b.name)
-            if ua and ub:
-                presets.append({
-                    "title": "Bonus: 1v1 Visual Dogfight",
-                    "subtitle": "Zero-shot Task 3 policies hunting via Nose Camera only",
-                    "files": [{"label": "Plane A", "url": ua}, {"label": "Plane B", "url": ub}],
-                })
-                break
 
     (DOCS_DATA / "manifest.json").write_text(json.dumps({"presets": presets}, indent=2), encoding="utf-8")
     print(f"Published {len(presets)} replay presets into {DOCS_DATA}")

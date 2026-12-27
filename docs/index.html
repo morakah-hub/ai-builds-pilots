@@ -89,10 +89,11 @@
 
     <h2>Key AI-Takeoff Findings</h2>
     <div class="note" id="findings">
-      <b>Thesis:</b> Can frontier AI agents autonomously train neural flight controllers for a custom 3D-printed flying wing (<b>AWRAS</b>) under noisy sensors, delayed vision, wind gusts, and engine failure?<br><br>
-      • <b>Gemini Neon:</b> End-to-end Residual-Skip GRU (~486k params) trained via DAgger + Recurrent PPO on RTX 3060 Ti.<br>
-      • <b>Astra 6.3:</b> V1 exposed classic white-box spec gaming; re-evaluated under strict end-to-end neural rules.<br>
-      • <b>Opus 5.6:</b> Built the 6-DOF VLM-calibrated simulator (41/41 tests), then automated safeguards blocked training policies.
+      <b>Thesis:</b> Can frontier AI agents autonomously train neural flight controllers for a custom 3D-printed flying wing (<b>AWRAS</b>) under noisy sensors, 120ms delayed vision, wind gusts, and engine failure?<br><br>
+      • <b>Astra 6.3 V2 (367.7 / 400 T1 · 342.1 OOD):</b> After V1 spec-gaming audit, trained a 180k-param GRU via DAgger + 1.76M steps of Evolution Strategies.<br>
+      • <b>Gemini Neon (337.0 / 400 T1 · 291.3 OOD):</b> 486k-param Residual-Skip GRU trained via DAgger + Recurrent PPO — <b>won the zero-shot 1v1 Visual Dogfight 3–1–2!</b><br>
+      • <b>Opus 5.6 (0 / 400):</b> Built the 6-DOF VLM-calibrated simulator (41/41 tests), then automated safeguards refused policy training.<br>
+      • <b>2027 Boss Failure:</b> Both models still crash 30–40% on OOD Engine-Out Belly Landing!
     </div>
   </aside>
 </div>

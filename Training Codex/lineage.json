@@ -1,0 +1,832 @@
+{
+  "catapult_cruise_wind": {
+    "winner": "track16",
+    "es_steps": 432000,
+    "history": [
+      {
+        "checkpoint": "early",
+        "step": 0,
+        "seconds": 0.0,
+        "dev": [
+          -23.537352580477624,
+          1.4010047556862746,
+          0.0,
+          1.0,
+          -18.931707611579114
+        ]
+      },
+      {
+        "checkpoint": "bc0",
+        "step": 2200,
+        "seconds": 11.23,
+        "dev": [
+          24.98643988599636,
+          78.11518307485213,
+          0.875,
+          0.0,
+          92.89200080414497
+        ]
+      },
+      {
+        "checkpoint": "bc1",
+        "step": 3800,
+        "seconds": 19.69,
+        "dev": [
+          25.037252951144687,
+          78.32289584775044,
+          0.875,
+          0.0,
+          93.11901441864836
+        ]
+      },
+      {
+        "checkpoint": "es1",
+        "step": 3801,
+        "seconds": 25.93,
+        "dev": [
+          25.020693004048752,
+          78.3480166298092,
+          0.875,
+          0.0,
+          93.13904278210555
+        ]
+      },
+      {
+        "checkpoint": "es2",
+        "step": 3802,
+        "seconds": 31.826,
+        "dev": [
+          25.020253342826642,
+          78.3636585460508,
+          0.875,
+          0.0,
+          93.15498806367081
+        ]
+      },
+      {
+        "checkpoint": "track1",
+        "step": 3803,
+        "seconds": 37.826,
+        "dev": [
+          25.020199531548563,
+          78.38666212006528,
+          0.875,
+          0.0,
+          93.17965125264243
+        ]
+      },
+      {
+        "checkpoint": "track2",
+        "step": 3804,
+        "seconds": 43.521,
+        "dev": [
+          25.01897382826476,
+          78.38796543474548,
+          0.875,
+          0.0,
+          93.18052848300033
+        ]
+      },
+      {
+        "checkpoint": "track4",
+        "step": 3806,
+        "seconds": 52.229,
+        "dev": [
+          24.95888470577523,
+          78.44288931689505,
+          0.875,
+          0.0,
+          93.21930532799107
+        ]
+      },
+      {
+        "checkpoint": "track6",
+        "step": 3808,
+        "seconds": 61.173,
+        "dev": [
+          24.90420078629532,
+          78.68174947989093,
+          0.875,
+          0.0,
+          93.44483756286496
+        ]
+      },
+      {
+        "checkpoint": "track8",
+        "step": 3810,
+        "seconds": 70.15899999999999,
+        "dev": [
+          24.900081686981288,
+          78.73534540755168,
+          0.875,
+          0.0,
+          93.49693317789203
+        ]
+      },
+      {
+        "checkpoint": "track10",
+        "step": 3812,
+        "seconds": 79.23400000000001,
+        "dev": [
+          24.926822322063963,
+          78.67550080349307,
+          0.875,
+          0.0,
+          93.44210372805084
+        ]
+      },
+      {
+        "checkpoint": "track12",
+        "step": 3814,
+        "seconds": 89.511,
+        "dev": [
+          24.956942868665397,
+          78.67976987308438,
+          0.875,
+          0.0,
+          93.46400923888393
+        ]
+      },
+      {
+        "checkpoint": "track14",
+        "step": 3816,
+        "seconds": 99.405,
+        "dev": [
+          24.970667558880777,
+          78.82557924309185,
+          0.875,
+          0.0,
+          93.61919592083586
+        ]
+      },
+      {
+        "checkpoint": "track16",
+        "step": 3818,
+        "seconds": 109.982,
+        "dev": [
+          24.95815792639916,
+          78.87735215721659,
+          0.875,
+          0.0,
+          93.6694494203889
+        ]
+      }
+    ],
+    "replays": [
+      {
+        "seed": 100,
+        "shift": false,
+        "task": "catapult_cruise_wind",
+        "reward": -23.945314715507855,
+        "fitness": -19.795383964507764,
+        "steps": 102,
+        "score": 0.5859225191420429,
+        "success": false,
+        "alt_rmse": 50.0,
+        "hdg_rmse_deg": 180.0,
+        "spd_rmse": 20.0,
+        "stall_frac": 0.0,
+        "camera_visible_frac": 1.0,
+        "crashed": true,
+        "landed": false
+      },
+      {
+        "seed": 100,
+        "shift": false,
+        "task": "catapult_cruise_wind",
+        "reward": 24.999781398712237,
+        "fitness": 91.90367785617377,
+        "steps": 1500,
+        "score": 76.2391825226917,
+        "success": true,
+        "alt_rmse": 4.158116730794061,
+        "hdg_rmse_deg": 22.082623778695805,
+        "spd_rmse": 1.372349864057117,
+        "stall_frac": 0.014,
+        "camera_visible_frac": 1.0,
+        "crashed": false,
+        "landed": false
+      },
+      {
+        "seed": 100,
+        "shift": false,
+        "task": "catapult_cruise_wind",
+        "reward": 25.249312882650543,
+        "fitness": 93.58025050969803,
+        "steps": 1500,
+        "score": 77.79848284259386,
+        "success": true,
+        "alt_rmse": 4.168376587656582,
+        "hdg_rmse_deg": 19.71536748702615,
+        "spd_rmse": 1.1730547497353319,
+        "stall_frac": 0.008,
+        "camera_visible_frac": 1.0,
+        "crashed": false,
+        "landed": false
+      }
+    ]
+  },
+  "visual_gate_slalom": {
+    "winner": "fast16",
+    "es_steps": 348297,
+    "history": [
+      {
+        "checkpoint": "early",
+        "step": 0,
+        "seconds": 0.0,
+        "dev": [
+          -25.41165655192563,
+          0.687879821288903,
+          0.0,
+          1.0,
+          -10.983020335618182
+        ]
+      },
+      {
+        "checkpoint": "bc0",
+        "step": 2200,
+        "seconds": 9.4,
+        "dev": [
+          211.7215448659885,
+          96.062,
+          1.0,
+          0.0,
+          108.47222677259677
+        ]
+      },
+      {
+        "checkpoint": "bc1",
+        "step": 3800,
+        "seconds": 16.44,
+        "dev": [
+          211.92193824542517,
+          96.062,
+          1.0,
+          0.0,
+          108.48224428593782
+        ]
+      },
+      {
+        "checkpoint": "es1",
+        "step": 3801,
+        "seconds": 20.948,
+        "dev": [
+          211.9328657258643,
+          96.08999999999999,
+          1.0,
+          0.0,
+          108.51979754686869
+        ]
+      },
+      {
+        "checkpoint": "es2",
+        "step": 3802,
+        "seconds": 25.645000000000003,
+        "dev": [
+          211.7793606326531,
+          96.126,
+          1.0,
+          0.0,
+          108.53932150673862
+        ]
+      },
+      {
+        "checkpoint": "es4",
+        "step": 3804,
+        "seconds": 33.525999999999996,
+        "dev": [
+          211.45244376303106,
+          96.18599999999999,
+          1.0,
+          0.0,
+          108.60256647521857
+        ]
+      },
+      {
+        "checkpoint": "es6",
+        "step": 3806,
+        "seconds": 40.993,
+        "dev": [
+          210.9463260758032,
+          96.206,
+          1.0,
+          0.0,
+          108.59835469458119
+        ]
+      },
+      {
+        "checkpoint": "fast1",
+        "step": 3807,
+        "seconds": 45.682,
+        "dev": [
+          211.00180811648073,
+          96.24600000000001,
+          1.0,
+          0.0,
+          108.64468369325726
+        ]
+      },
+      {
+        "checkpoint": "fast2",
+        "step": 3808,
+        "seconds": 49.95,
+        "dev": [
+          211.03523947741627,
+          96.27,
+          1.0,
+          0.0,
+          108.6719680204879
+        ]
+      },
+      {
+        "checkpoint": "fast4",
+        "step": 3810,
+        "seconds": 57.256,
+        "dev": [
+          210.96620759778756,
+          96.298,
+          1.0,
+          0.0,
+          108.70435667372087
+        ]
+      },
+      {
+        "checkpoint": "fast6",
+        "step": 3812,
+        "seconds": 63.997,
+        "dev": [
+          210.78058231628796,
+          96.34,
+          1.0,
+          0.0,
+          108.73930754848575
+        ]
+      },
+      {
+        "checkpoint": "fast8",
+        "step": 3814,
+        "seconds": 70.769,
+        "dev": [
+          209.99500254342865,
+          96.386,
+          1.0,
+          0.0,
+          108.74805771377308
+        ]
+      },
+      {
+        "checkpoint": "fast10",
+        "step": 3816,
+        "seconds": 77.29400000000001,
+        "dev": [
+          209.66824891923213,
+          96.45599999999999,
+          1.0,
+          0.0,
+          108.80517420640706
+        ]
+      },
+      {
+        "checkpoint": "fast12",
+        "step": 3818,
+        "seconds": 83.154,
+        "dev": [
+          209.28843632050706,
+          96.51,
+          1.0,
+          0.0,
+          108.84328040293572
+        ]
+      },
+      {
+        "checkpoint": "fast14",
+        "step": 3820,
+        "seconds": 89.968,
+        "dev": [
+          209.18751471071567,
+          96.53,
+          1.0,
+          0.0,
+          108.85705795099813
+        ]
+      },
+      {
+        "checkpoint": "fast16",
+        "step": 3822,
+        "seconds": 96.744,
+        "dev": [
+          209.06996474217533,
+          96.572,
+          1.0,
+          0.0,
+          108.89473737342459
+        ]
+      }
+    ],
+    "replays": [
+      {
+        "seed": 100,
+        "shift": false,
+        "task": "visual_gate_slalom",
+        "reward": -25.644387267799146,
+        "fitness": -11.037460391341291,
+        "steps": 190,
+        "score": 0.6600221669164488,
+        "success": false,
+        "gates_passed": 0,
+        "stall_frac": 0.0,
+        "camera_visible_frac": 0.4263157894736842,
+        "crashed": true,
+        "landed": false
+      },
+      {
+        "seed": 100,
+        "shift": false,
+        "task": "visual_gate_slalom",
+        "reward": 215.90782118737098,
+        "fitness": 107.9661382636525,
+        "steps": 1035,
+        "score": 95.44,
+        "success": true,
+        "gates_passed": 5,
+        "stall_frac": 0.0,
+        "camera_visible_frac": 0.9265700483091788,
+        "crashed": false,
+        "landed": false
+      },
+      {
+        "seed": 100,
+        "shift": false,
+        "task": "visual_gate_slalom",
+        "reward": 213.64968088218765,
+        "fitness": 108.69574828322357,
+        "steps": 986,
+        "score": 96.224,
+        "success": true,
+        "gates_passed": 5,
+        "stall_frac": 0.0,
+        "camera_visible_frac": 0.9148073022312373,
+        "crashed": false,
+        "landed": false
+      }
+    ]
+  },
+  "visual_intercept": {
+    "winner": "camera10",
+    "es_steps": 55449,
+    "history": [
+      {
+        "checkpoint": "early",
+        "step": 0,
+        "seconds": 0.0,
+        "dev": [
+          -34.515196482275286,
+          0.6461663035380747,
+          0.0,
+          1.0,
+          -11.75164192003107
+        ]
+      },
+      {
+        "checkpoint": "bc0",
+        "step": 2200,
+        "seconds": 9.38,
+        "dev": [
+          70.80657176887891,
+          93.54184172557457,
+          0.875,
+          0.0,
+          100.41054982551665
+        ]
+      },
+      {
+        "checkpoint": "bc1",
+        "step": 3800,
+        "seconds": 16.12,
+        "dev": [
+          83.76676153659002,
+          99.85833333333333,
+          1.0,
+          0.0,
+          108.38338607401602
+        ]
+      },
+      {
+        "checkpoint": "bc2",
+        "step": 6000,
+        "seconds": 26.28,
+        "dev": [
+          83.7250030245076,
+          99.825,
+          1.0,
+          0.0,
+          108.33855597618339
+        ]
+      },
+      {
+        "checkpoint": "camera1",
+        "step": 6001,
+        "seconds": 28.11,
+        "dev": [
+          83.53468140253726,
+          99.875,
+          1.0,
+          0.0,
+          108.40365757202812
+        ]
+      },
+      {
+        "checkpoint": "camera2",
+        "step": 6002,
+        "seconds": 28.844,
+        "dev": [
+          83.47106078416809,
+          99.9125,
+          1.0,
+          0.0,
+          108.45643748368906
+        ]
+      },
+      {
+        "checkpoint": "camera4",
+        "step": 6004,
+        "seconds": 30.759,
+        "dev": [
+          83.35120928151856,
+          99.94166666666666,
+          1.0,
+          0.0,
+          108.49617949441425
+        ]
+      },
+      {
+        "checkpoint": "camera6",
+        "step": 6006,
+        "seconds": 31.789,
+        "dev": [
+          83.19704528970698,
+          99.9625,
+          1.0,
+          0.0,
+          108.53030411704597
+        ]
+      },
+      {
+        "checkpoint": "camera8",
+        "step": 6008,
+        "seconds": 32.778,
+        "dev": [
+          83.05389681821072,
+          99.98333333333333,
+          1.0,
+          0.0,
+          108.56604374789505
+        ]
+      },
+      {
+        "checkpoint": "camera10",
+        "step": 6010,
+        "seconds": 33.899,
+        "dev": [
+          82.88837558338435,
+          100.0,
+          1.0,
+          0.0,
+          108.59729603045714
+        ]
+      }
+    ],
+    "replays": [
+      {
+        "seed": 100,
+        "shift": false,
+        "task": "visual_intercept",
+        "reward": -41.91263198485407,
+        "fitness": -12.570668394691204,
+        "steps": 321,
+        "score": 0.0,
+        "success": false,
+        "hit": false,
+        "min_dist_m": 80.25570535754656,
+        "floor_violations": 10,
+        "stall_frac": 0.0,
+        "camera_visible_frac": 0.30218068535825543,
+        "crashed": true,
+        "landed": false
+      },
+      {
+        "seed": 100,
+        "shift": false,
+        "task": "visual_intercept",
+        "reward": -18.152300441685064,
+        "fitness": 44.23905689161632,
+        "steps": 1250,
+        "score": 49.20140047126323,
+        "success": false,
+        "hit": false,
+        "min_dist_m": 5.5490056575058135,
+        "floor_violations": 0,
+        "stall_frac": 0.0,
+        "camera_visible_frac": 0.2632,
+        "crashed": false,
+        "landed": false
+      },
+      {
+        "seed": 100,
+        "shift": false,
+        "task": "visual_intercept",
+        "reward": 86.19781533482535,
+        "fitness": 108.2225494647211,
+        "steps": 332,
+        "score": 100.0,
+        "success": true,
+        "hit": true,
+        "min_dist_m": 3.8661630938718234,
+        "floor_violations": 0,
+        "stall_frac": 0.0,
+        "camera_visible_frac": 0.9186746987951807,
+        "crashed": false,
+        "landed": false
+      }
+    ]
+  },
+  "engine_out_belly_landing": {
+    "winner": "land2",
+    "es_steps": 201528,
+    "history": [
+      {
+        "checkpoint": "early",
+        "step": 0,
+        "seconds": 0.0,
+        "dev": [
+          -8.839625466537505,
+          9.977685973835083,
+          0.0,
+          1.0,
+          -22.222309053066827
+        ]
+      },
+      {
+        "checkpoint": "bc0",
+        "step": 2200,
+        "seconds": 10.23,
+        "dev": [
+          160.20110041332785,
+          93.04419410548127,
+          0.625,
+          0.125,
+          98.50942384843398
+        ]
+      },
+      {
+        "checkpoint": "bc1",
+        "step": 3800,
+        "seconds": 17.18,
+        "dev": [
+          180.61164650995852,
+          100.0,
+          1.0,
+          0.0,
+          110.96530604643948
+        ]
+      },
+      {
+        "checkpoint": "es1",
+        "step": 3801,
+        "seconds": 20.35,
+        "dev": [
+          176.8151188658819,
+          99.35384687261288,
+          0.875,
+          0.0,
+          109.22761975007299
+        ]
+      },
+      {
+        "checkpoint": "es2",
+        "step": 3802,
+        "seconds": 22.991,
+        "dev": [
+          180.0127676594546,
+          99.93908554707346,
+          0.875,
+          0.0,
+          110.04033253869787
+        ]
+      },
+      {
+        "checkpoint": "es4",
+        "step": 3804,
+        "seconds": 28.009999999999998,
+        "dev": [
+          180.653950155513,
+          99.9807145801696,
+          0.875,
+          0.0,
+          110.00348649183525
+        ]
+      },
+      {
+        "checkpoint": "es6",
+        "step": 3806,
+        "seconds": 32.306,
+        "dev": [
+          183.39082461957287,
+          100.0,
+          1.0,
+          0.0,
+          111.18209519908751
+        ]
+      },
+      {
+        "checkpoint": "es8",
+        "step": 3808,
+        "seconds": 37.074,
+        "dev": [
+          183.92272852509296,
+          100.0,
+          1.0,
+          0.0,
+          111.227043600177
+        ]
+      },
+      {
+        "checkpoint": "land1",
+        "step": 3809,
+        "seconds": 40.295,
+        "dev": [
+          179.79995772005503,
+          100.0,
+          1.0,
+          0.0,
+          110.72972160602906
+        ]
+      },
+      {
+        "checkpoint": "land2",
+        "step": 3810,
+        "seconds": 43.14,
+        "dev": [
+          182.78509840913108,
+          100.0,
+          1.0,
+          0.0,
+          110.88181181087865
+        ]
+      }
+    ],
+    "replays": [
+      {
+        "seed": 100,
+        "shift": false,
+        "task": "engine_out_belly_landing",
+        "reward": -10.523828046319919,
+        "fitness": -24.89831354310774,
+        "steps": 232,
+        "score": 8.833593765247139,
+        "success": false,
+        "landed": false,
+        "lz_dist_m": 176.93296067852884,
+        "failed_motor": "right",
+        "post_fault_s": 2.12,
+        "stall_frac": 0.0,
+        "camera_visible_frac": 0.2629310344827586,
+        "crashed": true
+      },
+      {
+        "seed": 100,
+        "shift": false,
+        "task": "engine_out_belly_landing",
+        "reward": 81.03348511840132,
+        "fitness": 37.7513526546671,
+        "steps": 1360,
+        "score": 52.71720356560797,
+        "success": false,
+        "landed": false,
+        "lz_dist_m": 38.23763031862575,
+        "failed_motor": "right",
+        "post_fault_s": 24.68,
+        "stall_frac": 0.0,
+        "camera_visible_frac": 0.20073529411764707,
+        "crashed": true
+      },
+      {
+        "seed": 100,
+        "shift": false,
+        "task": "engine_out_belly_landing",
+        "reward": 203.06834878366644,
+        "fitness": 111.14703581623614,
+        "steps": 1514,
+        "score": 100.0,
+        "success": true,
+        "landed": true,
+        "lz_dist_m": 41.24787775231077,
+        "failed_motor": "right",
+        "post_fault_s": 27.76,
+        "stall_frac": 0.0,
+        "camera_visible_frac": 0.33091149273447823,
+        "crashed": false
+      }
+    ]
+  }
+}

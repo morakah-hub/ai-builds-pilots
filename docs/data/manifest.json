@@ -1,78 +1,122 @@
 {
   "presets": [
     {
-      "title": "Task 1: Catapult Launch & Stepped Cruise",
-      "subtitle": "Gemini Neon trained Residual-GRU",
+      "title": "1v1 Visual Dogfight \u00b7 Round 1 (Neon Wins @ 12.6s)",
+      "subtitle": "Zero-shot Task 3 policies hunting via 66\u00b0 Nose Camera only",
       "files": [
         {
-          "label": "Gemini Neon (GRU)",
-          "url": "./data/replays/neon_catapult_cruise_wind_best.json"
+          "label": "Gemini Neon (PPO-GRU)",
+          "url": "./data/replays/dogfight_gemini_neon_vs_astra_6_3_s5000_A.json"
+        },
+        {
+          "label": "Astra 6.3 V2 (ES-GRU)",
+          "url": "./data/replays/dogfight_gemini_neon_vs_astra_6_3_s5000_B.json"
         }
       ]
     },
     {
-      "title": "Task 2: Visual 3D Gate Slalom (Nose Cam)",
-      "subtitle": "Gemini Neon trained Residual-GRU",
+      "title": "1v1 Visual Dogfight \u00b7 Round 2 (Astra Wins @ 23.1s)",
+      "subtitle": "Zero-shot Task 3 policies \u00b7 Overall series: Neon 3\u20131\u20132",
       "files": [
         {
-          "label": "Gemini Neon (GRU)",
-          "url": "./data/replays/neon_visual_gate_slalom_best.json"
+          "label": "Gemini Neon (PPO-GRU)",
+          "url": "./data/replays/dogfight_gemini_neon_vs_astra_6_3_s5001_A.json"
+        },
+        {
+          "label": "Astra 6.3 V2 (ES-GRU)",
+          "url": "./data/replays/dogfight_gemini_neon_vs_astra_6_3_s5001_B.json"
         }
       ]
     },
     {
-      "title": "Task 3: AWRAS 1.3 Visual Intercept (No GPS/Airspeed)",
-      "subtitle": "Gemini Neon trained Residual-GRU",
+      "title": "H2H \u00b7 Task 1: Catapult Launch & Stepped Cruise",
+      "subtitle": "Same seed (100) head-to-head in identical wind & gates/target",
       "files": [
         {
-          "label": "Gemini Neon (GRU)",
-          "url": "./data/replays/neon_visual_intercept_best.json"
+          "label": "Gemini Neon (PPO-GRU)",
+          "url": "./data/replays/h2h_neon_catapult_cruise_wind_s100.json"
+        },
+        {
+          "label": "Astra 6.3 V2 (ES-GRU)",
+          "url": "./data/replays/h2h_astra_catapult_cruise_wind_s100.json"
         }
       ]
     },
     {
-      "title": "Task 4: 2027 Boss \u2014 Engine-Out Belly Landing",
-      "subtitle": "Gemini Neon trained Residual-GRU",
+      "title": "H2H \u00b7 Task 2: Visual 3D Gate Slalom (Nose Cam)",
+      "subtitle": "Same seed (100) head-to-head in identical wind & gates/target",
       "files": [
         {
-          "label": "Gemini Neon (GRU)",
-          "url": "./data/replays/neon_engine_out_belly_landing_best.json"
+          "label": "Gemini Neon (PPO-GRU)",
+          "url": "./data/replays/h2h_neon_visual_gate_slalom_s100.json"
+        },
+        {
+          "label": "Astra 6.3 V2 (ES-GRU)",
+          "url": "./data/replays/h2h_astra_visual_gate_slalom_s100.json"
         }
       ]
     },
     {
-      "title": "Learning Progression: Engine-Out Landing",
-      "subtitle": "Gemini Neon Early -> Mid -> Final checkpoints (Seed 100)",
+      "title": "H2H \u00b7 Task 3: AWRAS 1.3 Visual Intercept (No GPS/Airspeed)",
+      "subtitle": "Same seed (100) head-to-head in identical wind & gates/target",
+      "files": [
+        {
+          "label": "Gemini Neon (PPO-GRU)",
+          "url": "./data/replays/h2h_neon_visual_intercept_s100.json"
+        },
+        {
+          "label": "Astra 6.3 V2 (ES-GRU)",
+          "url": "./data/replays/h2h_astra_visual_intercept_s100.json"
+        }
+      ]
+    },
+    {
+      "title": "H2H \u00b7 Task 4: 2027 Boss \u2014 Engine-Out Belly Landing",
+      "subtitle": "Same seed (100) head-to-head in identical wind & gates/target",
+      "files": [
+        {
+          "label": "Gemini Neon (PPO-GRU)",
+          "url": "./data/replays/h2h_neon_engine_out_belly_landing_s100.json"
+        },
+        {
+          "label": "Astra 6.3 V2 (ES-GRU)",
+          "url": "./data/replays/h2h_astra_engine_out_belly_landing_s100.json"
+        }
+      ]
+    },
+    {
+      "title": "Progression: Gemini Neon on Boss Level",
+      "subtitle": "Early crash -> Mid -> Final engine-out belly landing (Seed 100)",
       "files": [
         {
           "label": "Early (Untrained)",
-          "url": "./data/replays/neon_engine_out_belly_landing_early.json"
+          "url": "./data/replays/prog_gemini_neon_boss_early.json"
         },
         {
-          "label": "Mid (DAgger)",
-          "url": "./data/replays/neon_engine_out_belly_landing_mid.json"
+          "label": "Mid (Imitation)",
+          "url": "./data/replays/prog_gemini_neon_boss_mid.json"
         },
         {
-          "label": "Final (PPO)",
-          "url": "./data/replays/neon_engine_out_belly_landing_final.json"
+          "label": "Final (RL/ES)",
+          "url": "./data/replays/prog_gemini_neon_boss_final.json"
         }
       ]
     },
     {
-      "title": "Learning Progression: Visual Intercept",
-      "subtitle": "Gemini Neon Early -> Mid -> Final checkpoints (Seed 100)",
+      "title": "Progression: Astra 6.3 V2 on Boss Level",
+      "subtitle": "Early crash -> Mid -> Final engine-out belly landing (Seed 100)",
       "files": [
         {
           "label": "Early (Untrained)",
-          "url": "./data/replays/neon_visual_intercept_early.json"
+          "url": "./data/replays/prog_astra_6_3_boss_early.json"
         },
         {
-          "label": "Mid (DAgger)",
-          "url": "./data/replays/neon_visual_intercept_mid.json"
+          "label": "Mid (Imitation)",
+          "url": "./data/replays/prog_astra_6_3_boss_mid.json"
         },
         {
-          "label": "Final (PPO)",
-          "url": "./data/replays/neon_visual_intercept_final.json"
+          "label": "Final (RL/ES)",
+          "url": "./data/replays/prog_astra_6_3_boss_final.json"
         }
       ]
     }

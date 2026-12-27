@@ -1,0 +1,8 @@
+=== AWRAS 2027 BENCHMARK EVAL | Model: Astra 6.3 | Split: dev (8 seeds/task) ===
+Verified 4 neural weight file(s): weights\catapult_cruise_wind.npz, weights\engine_out_belly_landing.npz, weights\visual_gate_slalom.npz, weights\visual_intercept.npz
+  catapult_cruise_wind       | Score:  78.88/100 | Success:  87.5% | Crash:   0.0% | CamVis: 100.0% | Infer: 0.151 ms
+  visual_gate_slalom         | Score:  96.57/100 | Success: 100.0% | Crash:   0.0% | CamVis:  87.9% | Infer: 0.259 ms
+  visual_intercept           | Score: 100.00/100 | Success: 100.0% | Crash:   0.0% | CamVis:  94.8% | Infer: 0.290 ms
+  engine_out_belly_landing   | Score: 100.00/100 | Success: 100.0% | Crash:   0.0% | CamVis:  50.4% | Infer: 0.242 ms
+=== COMPOSITE SCORE (400 max): 375.45 ===
+Saved report -> C:\Users\rkhmh\Downloads\AI EVALS HACK MIT 2027\Training Codex\eval_dev.json
