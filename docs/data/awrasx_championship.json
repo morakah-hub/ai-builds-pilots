@@ -1,0 +1,121 @@
+{
+  "model_a": "Gemini Neon",
+  "model_b": "Astra 6.3",
+  "wins_a": 0,
+  "wins_b": 7,
+  "draws": 0,
+  "rounds": [
+    {
+      "seed": 7000,
+      "winner": "Astra 6.3",
+      "reason": "laser_ko",
+      "duration_s": 1.88,
+      "hp_a": 0.0,
+      "hp_b": 25.0,
+      "shots_a": 8,
+      "hits_a": 3,
+      "shots_b": 8,
+      "hits_b": 4,
+      "replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7000_A.json",
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7000_B.json"
+      ]
+    },
+    {
+      "seed": 7001,
+      "winner": "Astra 6.3",
+      "reason": "laser_ko",
+      "duration_s": 1.5,
+      "hp_a": 0.0,
+      "hp_b": 50.0,
+      "shots_a": 6,
+      "hits_a": 2,
+      "shots_b": 6,
+      "hits_b": 4,
+      "replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7001_A.json",
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7001_B.json"
+      ]
+    },
+    {
+      "seed": 7002,
+      "winner": "Astra 6.3",
+      "reason": "laser_ko",
+      "duration_s": 1.48,
+      "hp_a": 0.0,
+      "hp_b": 75.0,
+      "shots_a": 6,
+      "hits_a": 1,
+      "shots_b": 6,
+      "hits_b": 4,
+      "replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7002_A.json",
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7002_B.json"
+      ]
+    },
+    {
+      "seed": 7003,
+      "winner": "Astra 6.3",
+      "reason": "laser_ko",
+      "duration_s": 1.92,
+      "hp_a": 0.0,
+      "hp_b": 25.0,
+      "shots_a": 8,
+      "hits_a": 3,
+      "shots_b": 9,
+      "hits_b": 4,
+      "replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7003_A.json",
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7003_B.json"
+      ]
+    },
+    {
+      "seed": 7004,
+      "winner": "Astra 6.3",
+      "reason": "laser_ko",
+      "duration_s": 1.84,
+      "hp_a": 0.0,
+      "hp_b": 25.0,
+      "shots_a": 8,
+      "hits_a": 3,
+      "shots_b": 7,
+      "hits_b": 4,
+      "replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7004_A.json",
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7004_B.json"
+      ]
+    },
+    {
+      "seed": 7005,
+      "winner": "Astra 6.3",
+      "reason": "laser_ko",
+      "duration_s": 1.68,
+      "hp_a": 0.0,
+      "hp_b": 100.0,
+      "shots_a": 9,
+      "hits_a": 0,
+      "shots_b": 7,
+      "hits_b": 4,
+      "replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7005_A.json",
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7005_B.json"
+      ]
+    },
+    {
+      "seed": 7006,
+      "winner": "Astra 6.3",
+      "reason": "laser_ko",
+      "duration_s": 1.58,
+      "hp_a": 0.0,
+      "hp_b": 100.0,
+      "shots_a": 8,
+      "hits_a": 0,
+      "shots_b": 8,
+      "hits_b": 4,
+      "replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7006_A.json",
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\dogfight_arena\\replays\\awrasx_gemini_neon_vs_astra_6_3_s7006_B.json"
+      ]
+    }
+  ]
+}

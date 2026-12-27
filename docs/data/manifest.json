@@ -1,6 +1,62 @@
 {
   "presets": [
     {
+      "title": "AWRAS-X Off-Axis Laser Shootout \u00b7 Gemini Neon KO (3.42s)",
+      "subtitle": "Random spawn (Neon 4-2-1) \u00b7 HP 25-0 \u00b7 Hits 4/14 vs 3/6",
+      "files": [
+        {
+          "label": "Gemini Neon (AWRAS-X)",
+          "url": "./data/replays/awrasx_turn_neon_vs_astra_s8104_A.json"
+        },
+        {
+          "label": "Astra 6.3 (AWRAS-X)",
+          "url": "./data/replays/awrasx_turn_neon_vs_astra_s8104_B.json"
+        }
+      ]
+    },
+    {
+      "title": "AWRAS-X Off-Axis Laser Shootout \u00b7 Gemini Neon KO (3.16s)",
+      "subtitle": "Random spawn (Neon 4-2-1) \u00b7 HP 50-0 \u00b7 Hits 4/12 vs 2/2",
+      "files": [
+        {
+          "label": "Gemini Neon (AWRAS-X)",
+          "url": "./data/replays/awrasx_turn_neon_vs_astra_s8102_A.json"
+        },
+        {
+          "label": "Astra 6.3 (AWRAS-X)",
+          "url": "./data/replays/awrasx_turn_neon_vs_astra_s8102_B.json"
+        }
+      ]
+    },
+    {
+      "title": "AWRAS-X Head-On Joust R1 \u00b7 Astra 6.3 KO (1.88s)",
+      "subtitle": "Neutral merge (Astra 7-0) \u00b7 HP 0-25 \u00b7 Hits 3/8 vs 4/8",
+      "files": [
+        {
+          "label": "Gemini Neon (AWRAS-X)",
+          "url": "./data/replays/awrasx_gemini_neon_vs_astra_6_3_s7000_A.json"
+        },
+        {
+          "label": "Astra 6.3 (AWRAS-X)",
+          "url": "./data/replays/awrasx_gemini_neon_vs_astra_6_3_s7000_B.json"
+        }
+      ]
+    },
+    {
+      "title": "AWRAS-X Head-On Joust R4 \u00b7 Astra 6.3 KO (1.92s)",
+      "subtitle": "Neutral merge (Astra 7-0) \u00b7 HP 0-25 \u00b7 Hits 3/8 vs 4/9",
+      "files": [
+        {
+          "label": "Gemini Neon (AWRAS-X)",
+          "url": "./data/replays/awrasx_gemini_neon_vs_astra_6_3_s7003_A.json"
+        },
+        {
+          "label": "Astra 6.3 (AWRAS-X)",
+          "url": "./data/replays/awrasx_gemini_neon_vs_astra_6_3_s7003_B.json"
+        }
+      ]
+    },
+    {
       "title": "1v1 Visual Dogfight \u00b7 Round 1 (Neon Wins @ 12.6s)",
       "subtitle": "Zero-shot Task 3 policies hunting via 66\u00b0 Nose Camera only",
       "files": [

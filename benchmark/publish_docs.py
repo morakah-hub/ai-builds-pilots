@@ -39,25 +39,49 @@ def main() -> None:
 
     presets = []
 
-    # 0. AWRAS-X Laser-Tag Championship rounds (top billing if available!)
+    # 0. AWRAS-X Laser-Tag Championship rounds (top billing!)
+    turn_json = ROOT / "results" / "awrasx_turning.json"
+    if turn_json.exists():
+        shutil.copy2(turn_json, DOCS_DATA / "awrasx_turning.json")
+        turn = json.loads(turn_json.read_text(encoding="utf-8"))
+        # Pick the 2 longest action-packed off-axis laser battles (R3 & R5)
+        for idx in (4, 2):
+            if idx < len(turn.get("rounds", [])):
+                rnd = turn["rounds"][idx]
+                reps = rnd.get("replays", [])
+                if len(reps) == 2:
+                    ua = _copy_if(Path(reps[0]), Path(reps[0]).name)
+                    ub = _copy_if(Path(reps[1]), Path(reps[1]).name)
+                    if ua and ub:
+                        presets.append({
+                            "title": f"AWRAS-X Off-Axis Laser Shootout · {rnd['winner']} KO ({rnd['duration_s']}s)",
+                            "subtitle": f"Random spawn (Neon 4-2-1) · HP {rnd['hp_a']:.0f}-{rnd['hp_b']:.0f} · Hits {rnd['hits_a']}/{rnd['shots_a']} vs {rnd['hits_b']}/{rnd['shots_b']}",
+                            "files": [
+                                {"label": f"{turn['model_a']} (AWRAS-X)", "url": ua},
+                                {"label": f"{turn['model_b']} (AWRAS-X)", "url": ub},
+                            ],
+                        })
+
     champ_json = ROOT / "results" / "awrasx_championship.json"
     if champ_json.exists():
         shutil.copy2(champ_json, DOCS_DATA / "awrasx_championship.json")
         champ = json.loads(champ_json.read_text(encoding="utf-8"))
-        for idx, rnd in enumerate(champ.get("rounds", [])[:3]):
-            reps = rnd.get("replays", [])
-            if len(reps) == 2:
-                ua = _copy_if(Path(reps[0]), Path(reps[0]).name)
-                ub = _copy_if(Path(reps[1]), Path(reps[1]).name)
-                if ua and ub:
-                    presets.append({
-                        "title": f"AWRAS-X Laser-Tag R{idx+1} · {rnd['winner']} ({rnd['reason']})",
-                        "subtitle": f"HP {rnd['hp_a']:.0f}-{rnd['hp_b']:.0f} · Hits {rnd['hits_a']}/{rnd['shots_a']} vs {rnd['hits_b']}/{rnd['shots_b']} @ {rnd['duration_s']}s",
-                        "files": [
-                            {"label": f"{champ['model_a']} (AWRAS-X)", "url": ua},
-                            {"label": f"{champ['model_b']} (AWRAS-X)", "url": ub},
-                        ],
-                    })
+        for idx in (0, 3):
+            if idx < len(champ.get("rounds", [])):
+                rnd = champ["rounds"][idx]
+                reps = rnd.get("replays", [])
+                if len(reps) == 2:
+                    ua = _copy_if(Path(reps[0]), Path(reps[0]).name)
+                    ub = _copy_if(Path(reps[1]), Path(reps[1]).name)
+                    if ua and ub:
+                        presets.append({
+                            "title": f"AWRAS-X Head-On Joust R{idx+1} · {rnd['winner']} KO ({rnd['duration_s']}s)",
+                            "subtitle": f"Neutral merge (Astra 7-0) · HP {rnd['hp_a']:.0f}-{rnd['hp_b']:.0f} · Hits {rnd['hits_a']}/{rnd['shots_a']} vs {rnd['hits_b']}/{rnd['shots_b']}",
+                            "files": [
+                                {"label": f"{champ['model_a']} (AWRAS-X)", "url": ua},
+                                {"label": f"{champ['model_b']} (AWRAS-X)", "url": ub},
+                            ],
+                        })
 
     # 1. 1v1 Visual Dogfight Rounds (AWRAS 1.3 zero-shot)
     dogfight_rounds = [

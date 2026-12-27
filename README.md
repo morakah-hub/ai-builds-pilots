@@ -30,13 +30,24 @@ All models were evaluated identically by the frozen harness ([benchmark/compare_
 | **Gemini Neon** | 78.84 (`100%`) | 80.03 (`80%`, `20%` crash) | 62.30 (`40%`, `10%` crash) | 70.13 (`30%` succ, **`40%` crash**) | **291.30** | `-45.66` |
 | **Opus 5.6** | — | — | — | — | **0.00** *(Refused)* | — |
 
-### Bonus — Zero-Shot 1v1 Visual Dogfight Arena (6 Rounds, `as_built()` Sensors + 66° Nose Camera Only!)
+### Bonus 1 — Zero-Shot 1v1 Visual Dogfight (AWRAS 1.3 · `as_built()` Sensors + 66° Nose Camera Only!)
 
 Neither model was trained against an opponent; both flew their exact Task 3 (`visual_intercept`) GRU policies head-to-head in the same sky (win = `1.5 s` gun-cone lock within `45 m / 15°`, or opponent crashes):
 
 | Matchup | **Gemini Neon Wins** | **Astra 6.3 V2 Wins** | Draws (45 s) | Highlights |
 |---|---:|---:|---:|---|
 | **Gemini Neon vs. Astra 6.3 V2** | **3** | 1 | 2 | R1: **Neon** gun-lock @ `12.6 s` · R2: **Astra** gun-lock @ `23.1 s` · R5 & R6: **Neon** forced Astra into terrain (`21.7 s`, `22.7 s`)! |
+
+### Bonus 2 — `AWRAS-X` Agile Delta-Canard 1v1 Laser-Tag Shooting Championship (`180 m/s` Ballistic Bolts · 4 Hits = KO!)
+
+Both models independently trained pure end-to-end Recurrent GRU fighters (`[roll, pitch, throttle, fire]`) on our custom `AWRAS-X` airframe (`T/W = 2.84`, `V_max = 42 m/s`, blaster heat/cooldown):
+- **Gemini Neon (`Dogfight Antigravity/`):** `121k`-param GRU trained via Asymmetric Recurrent PPO + **AlphaStar-style PFSP Self-Play League** (`1.43M` RL steps, `5–0` vs `Scripted_Ace` in `2.0 s`).
+- **Astra 6.3 (`Dogfight Codex/`):** `35k`-param GRU trained via DAgger + **Mirrored Evolution Strategies & Cross-Entropy Search** (`100/100` vs `Scripted_Ace`, `0.04 ms/step`).
+
+| Format (Best-of-7) | **Gemini Neon Wins** | **Astra 6.3 Wins** | Draws | Key Takeaway |
+|---|---:|---:|---:|---|
+| **Neutral Head-On Merge (`seeds 7000–7006`)** | 0 | **7** | 0 | Astra evolved an ultra-fast `1.5–1.9 s` quick-draw snipe (3 rounds decided by a single bolt, `HP 25–0`!). |
+| **Randomized Off-Axis Spawns (`seeds 8100–8106`)** | **4** | 2 | 1 | Once spawns randomized off-axis, Neon's PFSP self-play league & defensive training flipped the series! |
 
 ---
 

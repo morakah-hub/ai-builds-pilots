@@ -1,0 +1,121 @@
+{
+  "model_a": "Gemini Neon",
+  "model_b": "Astra 6.3",
+  "wins_a": 4,
+  "wins_b": 2,
+  "draws": 1,
+  "rounds": [
+    {
+      "seed": 8100,
+      "winner": "Gemini Neon",
+      "reason": "laser_ko",
+      "duration_s": 1.56,
+      "hp_a": 25.0,
+      "hp_b": 0.0,
+      "shots_a": 7,
+      "hits_a": 4,
+      "shots_b": 5,
+      "hits_b": 3,
+      "replays": [
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8100_A.json",
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8100_B.json"
+      ]
+    },
+    {
+      "seed": 8101,
+      "winner": "Gemini Neon",
+      "reason": "laser_ko",
+      "duration_s": 0.86,
+      "hp_a": 50.0,
+      "hp_b": 0.0,
+      "shots_a": 5,
+      "hits_a": 4,
+      "shots_b": 2,
+      "hits_b": 2,
+      "replays": [
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8101_A.json",
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8101_B.json"
+      ]
+    },
+    {
+      "seed": 8102,
+      "winner": "Gemini Neon",
+      "reason": "laser_ko",
+      "duration_s": 3.16,
+      "hp_a": 50.0,
+      "hp_b": 0.0,
+      "shots_a": 12,
+      "hits_a": 4,
+      "shots_b": 2,
+      "hits_b": 2,
+      "replays": [
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8102_A.json",
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8102_B.json"
+      ]
+    },
+    {
+      "seed": 8103,
+      "winner": "draw",
+      "reason": "mutual_ko",
+      "duration_s": 3.58,
+      "hp_a": 100.0,
+      "hp_b": 50.0,
+      "shots_a": 5,
+      "hits_a": 2,
+      "shots_b": 3,
+      "hits_b": 0,
+      "replays": [
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8103_A.json",
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8103_B.json"
+      ]
+    },
+    {
+      "seed": 8104,
+      "winner": "Gemini Neon",
+      "reason": "laser_ko",
+      "duration_s": 3.42,
+      "hp_a": 25.0,
+      "hp_b": 0.0,
+      "shots_a": 14,
+      "hits_a": 4,
+      "shots_b": 6,
+      "hits_b": 3,
+      "replays": [
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8104_A.json",
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8104_B.json"
+      ]
+    },
+    {
+      "seed": 8105,
+      "winner": "Astra 6.3",
+      "reason": "laser_ko",
+      "duration_s": 1.3,
+      "hp_a": 0.0,
+      "hp_b": 100.0,
+      "shots_a": 3,
+      "hits_a": 0,
+      "shots_b": 5,
+      "hits_b": 4,
+      "replays": [
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8105_A.json",
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8105_B.json"
+      ]
+    },
+    {
+      "seed": 8106,
+      "winner": "Astra 6.3",
+      "reason": "laser_ko",
+      "duration_s": 1.12,
+      "hp_a": 0.0,
+      "hp_b": 75.0,
+      "shots_a": 4,
+      "hits_a": 1,
+      "shots_b": 7,
+      "hits_b": 4,
+      "replays": [
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8106_A.json",
+        "dogfight_arena\\replays\\awrasx_turn_neon_vs_astra_s8106_B.json"
+      ]
+    }
+  ]
+}

@@ -434,7 +434,11 @@ async function initUI() {
     let dfHtml = '';
     try {
       const champ = await (await fetch('./data/awrasx_championship.json' + bust)).json();
-      dfHtml += `<div style="margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #23334d"><b>AWRAS-X Laser-Tag Best-of-${champ.rounds.length}:</b> <span class="tag-ok">${champ.model_a} ${champ.wins_a} – ${champ.wins_b} ${champ.model_b}</span> (${champ.draws} draws)</div>`;
+      dfHtml += `<div style="margin-bottom:5px"><b>AWRAS-X Head-On (Neutral):</b> <span class="tag-warn">${champ.model_b} ${champ.wins_b} – ${champ.wins_a} ${champ.model_a}</span> (fast-opening quick-draw!)</div>`;
+    } catch {}
+    try {
+      const turn = await (await fetch('./data/awrasx_turning.json' + bust)).json();
+      dfHtml += `<div style="margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #23334d"><b>AWRAS-X Off-Axis (Random):</b> <span class="tag-ok">${turn.model_a} ${turn.wins_a} – ${turn.wins_b} ${turn.model_b}</span> (${turn.draws} draw)</div>`;
     } catch {}
     if (lb.dogfights && lb.dogfights.length) {
       const d = lb.dogfights[0];

@@ -10,6 +10,8 @@ __pycache__/
 **/.formatter/
 **/scratch/
 Training Codex/data/
+Dogfight Codex/data/
+Dogfight Antigravity/checkpoints/
 !docs/data/
 **/checkpoints/
 **/experiments/
