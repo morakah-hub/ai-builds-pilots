@@ -39,7 +39,27 @@ def main() -> None:
 
     presets = []
 
-    # 1. 1v1 Visual Dogfight Rounds first (crowd favorite!)
+    # 0. AWRAS-X Laser-Tag Championship rounds (top billing if available!)
+    champ_json = ROOT / "results" / "awrasx_championship.json"
+    if champ_json.exists():
+        shutil.copy2(champ_json, DOCS_DATA / "awrasx_championship.json")
+        champ = json.loads(champ_json.read_text(encoding="utf-8"))
+        for idx, rnd in enumerate(champ.get("rounds", [])[:3]):
+            reps = rnd.get("replays", [])
+            if len(reps) == 2:
+                ua = _copy_if(Path(reps[0]), Path(reps[0]).name)
+                ub = _copy_if(Path(reps[1]), Path(reps[1]).name)
+                if ua and ub:
+                    presets.append({
+                        "title": f"AWRAS-X Laser-Tag R{idx+1} · {rnd['winner']} ({rnd['reason']})",
+                        "subtitle": f"HP {rnd['hp_a']:.0f}-{rnd['hp_b']:.0f} · Hits {rnd['hits_a']}/{rnd['shots_a']} vs {rnd['hits_b']}/{rnd['shots_b']} @ {rnd['duration_s']}s",
+                        "files": [
+                            {"label": f"{champ['model_a']} (AWRAS-X)", "url": ua},
+                            {"label": f"{champ['model_b']} (AWRAS-X)", "url": ub},
+                        ],
+                    })
+
+    # 1. 1v1 Visual Dogfight Rounds (AWRAS 1.3 zero-shot)
     dogfight_rounds = [
         ("dogfight_gemini_neon_vs_astra_6_3_s5000", "1v1 Visual Dogfight · Round 1 (Neon Wins @ 12.6s)", "Zero-shot Task 3 policies hunting via 66° Nose Camera only"),
         ("dogfight_gemini_neon_vs_astra_6_3_s5001", "1v1 Visual Dogfight · Round 2 (Astra Wins @ 23.1s)", "Zero-shot Task 3 policies · Overall series: Neon 3–1–2"),

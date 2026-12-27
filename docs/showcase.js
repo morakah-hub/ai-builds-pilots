@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createAwras } from './awras_mesh.js';
+import { createAwrasX } from './awras_x_mesh.js';
 import { createWorld, PILOT_SPOT, Trail, nameTag } from './world.js';
 import { sample } from './replay.js';
 
@@ -23,7 +24,7 @@ const { scene } = world;
 const camera = new THREE.PerspectiveCamera(58, 16 / 9, 0.1, 14000);
 camera.up.set(0, 0, 1);
 
-// Exact Sony IMX708 Pi Camera Module 3: 51 deg vertical FOV, 66 deg horizontal FOV (aspect ~4:3)
+// Exact 66x51 deg Nose Camera (aspect ~4:3)
 const noseCam = new THREE.PerspectiveCamera(51, 264 / 198, 0.18, 6000);
 noseCam.up.set(0, 0, 1);
 
@@ -40,9 +41,15 @@ let duration = 1;
 let ghosts = [];
 let propGroup = new THREE.Group();
 scene.add(propGroup);
+let combatGroup = new THREE.Group();
+scene.add(combatGroup);
+
 let targetMesh = null;
 let targetTrack = null;
 let isDogfight = false;
+let combatData = null; // { bolts, hits, hp_track }
+let boltPool = [];
+let flashPool = [];
 
 const camViewport = document.getElementById('cam-viewport');
 const camCanvas = document.getElementById('cam-canvas');
@@ -64,6 +71,27 @@ function resize() {
 }
 addEventListener('resize', resize);
 resize();
+
+// Reusable pool of glowing 3D laser-tag tracer bolts & hit flash spheres
+const BOLT_GEO = new THREE.CylinderGeometry(0.14, 0.14, 6.5, 8);
+BOLT_GEO.rotateX(Math.PI / 2); // aligned along +Z for lookAt
+const FLASH_GEO = new THREE.SphereGeometry(1.0, 16, 12);
+
+function ensureCombatPools() {
+  if (boltPool.length) return;
+  for (let i = 0; i < 40; i++) {
+    const m = new THREE.Mesh(BOLT_GEO, new THREE.MeshBasicMaterial({ color: '#38bdf8' }));
+    m.visible = false;
+    combatGroup.add(m);
+    boltPool.push(m);
+  }
+  for (let i = 0; i < 12; i++) {
+    const m = new THREE.Mesh(FLASH_GEO, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.9 }));
+    m.visible = false;
+    combatGroup.add(m);
+    flashPool.push(m);
+  }
+}
 
 function decodeReplay(data) {
   const c = Object.fromEntries(data.columns.map((n, i) => [n, i]));
@@ -91,9 +119,12 @@ function clearStage() {
   scene.remove(propGroup);
   propGroup = new THREE.Group();
   scene.add(propGroup);
+  boltPool.forEach(m => { m.visible = false; });
+  flashPool.forEach(m => { m.visible = false; });
   targetMesh = null;
   targetTrack = null;
   isDogfight = false;
+  combatData = null;
 }
 
 function buildProps(meta) {
@@ -133,6 +164,14 @@ function buildProps(meta) {
     );
     propGroup.add(targetMesh);
   }
+  if (Array.isArray(meta.bolts)) {
+    ensureCombatPools();
+    combatData = {
+      bolts: meta.bolts,
+      hits: meta.hits || [],
+      hp_track: meta.hp_track || [],
+    };
+  }
 }
 
 function renderFocusButtons() {
@@ -156,11 +195,14 @@ async function loadPreset(preset) {
     if (!res.ok) throw new Error(`Missing ${f.url}`);
     return { label: f.label, data: await res.json() };
   }));
-  isDogfight = preset.title.toLowerCase().includes('dogfight');
-  buildProps(loaded[0].data.metadata);
+  const meta0 = loaded[0].data.metadata || {};
+  isDogfight = preset.title.toLowerCase().includes('dogfight') || meta0.arena_mode === 'laser_tag_dogfight';
+  const useAwrasX = meta0.airframe === 'awras_x';
+  buildProps(meta0);
+
   loaded.forEach((item, i) => {
     const color = COLORS[i % COLORS.length];
-    const model = createAwras({ accent: color });
+    const model = useAwrasX ? createAwrasX({ accent: color }) : createAwras({ accent: color });
     const trail = new Trail(color, 440, 2.3);
     const label = item.label || item.data.pilot || item.data.name;
     const tag = nameTag(label, color);
@@ -196,10 +238,48 @@ function interpRow(rows, t) {
   return rows[lo];
 }
 
+function updateCombatFX(t) {
+  if (!combatData) return;
+  let bi = 0;
+  const v0 = new THREE.Vector3(), v1 = new THREE.Vector3(), cur = new THREE.Vector3();
+  for (const b of combatData.bolts) {
+    if (t >= b.t0 && t <= b.t1 && bi < boltPool.length) {
+      const span = Math.max(0.01, b.t1 - b.t0);
+      const frac = Math.max(0, Math.min(1, (t - b.t0) / span));
+      v0.set(...b.p0); v1.set(...b.p1);
+      cur.lerpVectors(v0, v1, frac);
+      const mesh = boltPool[bi++];
+      mesh.visible = true;
+      mesh.material.color.set(COLORS[b.o % COLORS.length]);
+      mesh.position.copy(cur);
+      mesh.lookAt(v1);
+    }
+  }
+  for (let i = bi; i < boltPool.length; i++) boltPool[i].visible = false;
+
+  let fi = 0;
+  for (const h of combatData.hits) {
+    const dt = t - h.t;
+    const life = h.victim_hp <= 0 ? 1.1 : 0.45;
+    if (dt >= 0 && dt <= life && fi < flashPool.length) {
+      const m = flashPool[fi++];
+      const k = dt / life;
+      m.visible = true;
+      m.position.set(...h.pos);
+      const maxR = h.victim_hp <= 0 ? 14.0 : 5.5;
+      const rad = 1.2 + maxR * k;
+      m.scale.setScalar(rad);
+      m.material.color.set(h.victim_hp <= 0 ? '#ef4444' : COLORS[h.attacker % COLORS.length]);
+      m.material.opacity = (1.0 - k) * 0.9;
+    }
+  }
+  for (let i = fi; i < flashPool.length; i++) flashPool[i].visible = false;
+}
+
 function projectToNoseCam(observerGroup, targetPos) {
   const rel = targetPos.clone().sub(observerGroup.position);
   const invQ = observerGroup.quaternion.clone().invert();
-  const b = rel.applyQuaternion(invQ); // FLU: +x fwd, +y left, +z up
+  const b = rel.applyQuaternion(invQ);
   const dist = b.length();
   if (b.x <= 0.5 || dist > 260) return null;
   const u = (-b.y / b.x) / TAN_H;
@@ -211,19 +291,18 @@ function projectToNoseCam(observerGroup, targetPos) {
 
 function drawNoseHudOverlay(g, t) {
   const w = camCanvas.width, h = camCanvas.height;
-  camCtx.clearRect(0, 0, w, h); // Transparent so live 3D Nose Camera WebGL feed shows underneath!
+  camCtx.clearRect(0, 0, w, h);
 
   camTitle.textContent = `NOSE CAM · ${g.label.split(' ')[0].toUpperCase()}`;
 
-  // Reticle crosshair
-  camCtx.strokeStyle = 'rgba(226,232,240,0.45)';
+  // Crosshair reticle
+  camCtx.strokeStyle = 'rgba(226,232,240,0.5)';
   camCtx.lineWidth = 1;
   camCtx.beginPath();
   camCtx.moveTo(w / 2 - 14, h / 2); camCtx.lineTo(w / 2 + 14, h / 2);
   camCtx.moveTo(w / 2, h / 2 - 14); camCtx.lineTo(w / 2, h / 2 + 14);
   camCtx.stroke();
 
-  // Case 1: Logged simulated YOLO NoseCamera detections (Tasks 2, 3, 4)
   if (g.camFrames && g.camFrames.length) {
     const cf = interpRow(g.camFrames, t);
     if (cf && cf[1] > 0.5) {
@@ -253,7 +332,6 @@ function drawNoseHudOverlay(g, t) {
     return;
   }
 
-  // Case 2: Live 1v1 Dogfight — project opponent plane into this plane's 66x51 deg frustum
   if (isDogfight && ghosts.length >= 2) {
     const opp = ghosts[(focusIdx + 1) % ghosts.length];
     const proj = projectToNoseCam(g.model.group, opp.model.group.position);
@@ -261,7 +339,7 @@ function drawNoseHudOverlay(g, t) {
       const bx = w / 2 + proj.u * (w * 0.5);
       const by = h / 2 - proj.v * (h * 0.5);
       const br = Math.max(11, proj.sz * (w * 0.45));
-      const inCone = proj.dist <= 45 && Math.hypot(proj.u * TAN_H, proj.v * TAN_V) <= Math.tan(THREE.MathUtils.degToRad(15));
+      const inCone = proj.dist <= 65 && Math.hypot(proj.u * TAN_H, proj.v * TAN_V) <= Math.tan(THREE.MathUtils.degToRad(15));
       const col = inCone ? '#f87171' : '#4ade80';
       camCtx.strokeStyle = col;
       camCtx.lineWidth = 2;
@@ -270,8 +348,8 @@ function drawNoseHudOverlay(g, t) {
       camCtx.fillRect(4, h - 18, w - 8, 14);
       camCtx.fillStyle = col;
       camCtx.font = 'bold 10px monospace';
-      camCtx.fillText(`${inCone ? 'GUN CONE LOCK' : 'OPPONENT TRACK'} · ${proj.dist.toFixed(1)}m`, 8, h - 8);
-      camStatus.textContent = inCone ? 'GUN LOCK' : 'TRACKING';
+      camCtx.fillText(`${inCone ? 'IN FIRING CONE' : 'OPPONENT TRACK'} · ${proj.dist.toFixed(1)}m`, 8, h - 8);
+      camStatus.textContent = inCone ? 'LOCK' : 'TRACKING';
       camStatus.style.color = col;
     } else {
       camCtx.fillStyle = 'rgba(6,10,18,0.68)';
@@ -285,14 +363,13 @@ function drawNoseHudOverlay(g, t) {
     return;
   }
 
-  // Case 3: Cruise task (live FPV view only, no visual target)
   camStatus.textContent = 'LIVE FPV';
   camStatus.style.color = '#38bdf8';
   camCtx.fillStyle = 'rgba(6,10,18,0.62)';
   camCtx.fillRect(4, h - 18, w - 8, 14);
   camCtx.fillStyle = '#94a3b8';
   camCtx.font = '10px monospace';
-  camCtx.fillText('LIVE 3D NOSE FEED (IMU/BARO/GPS TASK)', 8, h - 8);
+  camCtx.fillText('LIVE 3D NOSE FEED', 8, h - 8);
 }
 
 document.getElementById('cams').addEventListener('click', e => {
@@ -354,11 +431,16 @@ async function initUI() {
       </table>`;
 
     const dfEl = document.getElementById('dogfight-box');
+    let dfHtml = '';
+    try {
+      const champ = await (await fetch('./data/awrasx_championship.json' + bust)).json();
+      dfHtml += `<div style="margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #23334d"><b>AWRAS-X Laser-Tag Best-of-${champ.rounds.length}:</b> <span class="tag-ok">${champ.model_a} ${champ.wins_a} – ${champ.wins_b} ${champ.model_b}</span> (${champ.draws} draws)</div>`;
+    } catch {}
     if (lb.dogfights && lb.dogfights.length) {
       const d = lb.dogfights[0];
-      dfEl.innerHTML = `<b>${d.model_a} ${d.wins_a} – ${d.wins_b} ${d.model_b}</b> (${d.draws} draws, ${d.rounds} rounds)<br>` +
-        d.matches.map((m, i) => `R${i + 1}: <b>${m.winner}</b> (${m.reason} @ ${m.duration_s}s)`).join(' · ');
+      dfHtml += `<b>AWRAS 1.3 Zero-Shot:</b> ${d.model_a} ${d.wins_a} – ${d.wins_b} ${d.model_b} (${d.draws} draws)`;
     }
+    dfEl.innerHTML = dfHtml || 'Pending championship.';
   } catch {
     document.getElementById('board').innerHTML = '<div class="note">Final blind test leaderboard pending.</div>';
   }
@@ -387,33 +469,43 @@ function animate(ts) {
     }
     clockEl.textContent = `${simTime.toFixed(1)}s / ${duration.toFixed(1)}s`;
 
+    const hpRow = (combatData && combatData.hp_track.length) ? interpRow(combatData.hp_track, simTime) : null;
     const kTag = 0.07 * Math.tan(camera.fov * Math.PI / 360);
     let html = '';
-    for (const g of ghosts) {
+    ghosts.forEach((g, idx) => {
       const s = g.state = sample(g.frames, simTime);
       g.model.group.position.set(...s.p);
       g.model.group.quaternion.set(s.q[1], s.q[2], s.q[3], s.q[0]);
       g.model.update({ eL: s.e[0], eR: s.e[1], rpmL: s.rpm[0], rpmR: s.rpm[1] }, playing ? dt : 0);
-      g.trail.push(new THREE.Vector3(-0.3, 0, 0).applyQuaternion(g.model.group.quaternion).add(g.model.group.position));
-      g.tag.position.set(s.p[0], s.p[1], s.p[2] + 0.55);
-      g.tag.scale.set(kTag * g.tag.userData.aspect * Math.max(1, camera.position.distanceTo(g.tag.position) * 0.14), kTag * Math.max(1, camera.position.distanceTo(g.tag.position) * 0.14), 1);
-      g.tag.visible = camera.position.distanceTo(g.tag.position) > 4;
+      g.trail.push(new THREE.Vector3(-0.35, 0, 0).applyQuaternion(g.model.group.quaternion).add(g.model.group.position));
+      const dCam = camera.position.distanceTo(g.model.group.position);
+      g.tag.position.set(s.p[0], s.p[1], s.p[2] + 0.65);
+      g.tag.scale.set(kTag * g.tag.userData.aspect * Math.max(1, dCam * 0.14), kTag * Math.max(1, dCam * 0.14), 1);
+      g.tag.visible = dCam > 4;
+
+      let extra = '';
+      if (hpRow) {
+        const hp = hpRow[1 + idx];
+        const heat = Math.round((hpRow[3 + idx] || 0) * 100);
+        const hpCol = hp <= 25 ? '#f87171' : hp <= 50 ? '#fbbf24' : '#4ade80';
+        extra = `<div style="margin-top:3px"><span style="color:${hpCol}">HP ${hp.toFixed(0)}</span> · HEAT ${heat}%<div style="height:4px;background:#1e293b;border-radius:2px;margin-top:2px"><div style="height:100%;width:${hp}%;background:${hpCol};border-radius:2px"></div></div></div>`;
+      }
       const sc = typeof g.score === 'number' ? ` · ${g.score.toFixed(1)}` : '';
-      html += `<div class="tcard" style="border-left-color:${g.color}"><b style="color:${g.color}">${g.label}${sc}</b><br>ALT ${s.p[2].toFixed(1)}m · SPD ${s.v.toFixed(1)}m/s<br>AoA ${s.aoa.toFixed(1)}° · THR ${(s.thr * 100).toFixed(0)}%</div>`;
-    }
+      html += `<div class="tcard" style="border-left-color:${g.color}"><b style="color:${g.color}">${g.label}${sc}</b><br>ALT ${s.p[2].toFixed(1)}m · SPD ${s.v.toFixed(1)}m/s<br>AoA ${s.aoa.toFixed(1)}° · THR ${(s.thr * 100).toFixed(0)}%${extra}</div>`;
+    });
     telemEl.innerHTML = html;
 
     if (targetMesh && targetTrack) {
       const tr = interpRow(targetTrack, simTime);
       targetMesh.position.set(tr[1], tr[2], tr[3]);
     }
+    updateCombatFX(simTime);
 
     const activeGhost = ghosts[Math.min(focusIdx, ghosts.length - 1)];
     const lead = activeGhost.model.group;
     const fwd = new THREE.Vector3(1, 0, 0).applyQuaternion(lead.quaternion);
     const up = new THREE.Vector3(0, 0, 1).applyQuaternion(lead.quaternion);
 
-    // Main camera positioning
     if (camMode === 'chase') {
       camera.up.set(0, 0, 1);
       const wantPos = lead.position.clone().addScaledVector(fwd, -5.8).add(new THREE.Vector3(0, 0, 1.9));
@@ -435,14 +527,14 @@ function animate(ts) {
       orbit.update();
     }
 
-    // 1. Render full main 3D viewport
+    // 1. Main viewport render
     renderer.setScissorTest(false);
     renderer.setViewport(0, 0, fullW, fullH);
     renderer.clear(true, true, true);
     world.update(camera, lead.position, [0, 0, 0], ts / 1000);
     renderer.render(scene, camera);
 
-    // 2. Render LIVE 3D Nose Camera feed directly inside the PiP viewport box!
+    // 2. Live 3D Nose Camera PiP render via WebGL scissor
     const canvasRect = canvas.getBoundingClientRect();
     const pipRect = camViewport.getBoundingClientRect();
     const vx = Math.round(pipRect.left - canvasRect.left);
@@ -453,11 +545,10 @@ function animate(ts) {
     if (vw > 10 && vh > 10) {
       noseCam.aspect = vw / vh;
       noseCam.updateProjectionMatrix();
-      noseCam.position.copy(lead.position).addScaledVector(fwd, 0.32);
+      noseCam.position.copy(lead.position).addScaledVector(fwd, 0.36);
       noseCam.up.copy(up);
       noseCam.lookAt(lead.position.clone().addScaledVector(fwd, 60));
 
-      // Hide own nose mesh + tag so they don't clip the nose lens
       const prevVis = lead.visible;
       const prevTagVis = activeGhost.tag.visible;
       lead.visible = false;
@@ -475,7 +566,7 @@ function animate(ts) {
       activeGhost.tag.visible = prevTagVis;
     }
 
-    // 3. Draw transparent green YOLO detection box & crosshair overlay on top of live 3D Nose Cam!
+    // 3. Transparent YOLO HUD overlay
     drawNoseHudOverlay(activeGhost, simTime);
   }
 }
