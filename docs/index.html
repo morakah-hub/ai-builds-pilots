@@ -10,38 +10,41 @@
   :root { --bg:#0b1120; --panel:#111b2e; --border:#23334d; --text:#e2e8f0; --muted:#94a3b8; --cyan:#38bdf8; --amber:#fbbf24; --green:#4ade80; --red:#f87171; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
-  header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px; background:rgba(11,17,32,.95); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
-  header h1 { margin:0; font-size:18px; letter-spacing:.02em; }
+  header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px; background:rgba(11,17,32,.96); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+  header h1 { margin:0; font-size:17px; letter-spacing:.02em; }
   header h1 span { color:var(--cyan); }
   .pill { font-size:12px; padding:4px 10px; border-radius:999px; background:#17253d; border:1px solid var(--border); color:var(--muted); text-decoration:none; }
   .pill:hover { border-color:var(--cyan); color:#fff; }
-  .layout { display:grid; grid-template-columns:minmax(0,1fr) 390px; min-height:calc(100vh - 58px); }
-  @media (max-width: 1024px) { .layout { grid-template-columns:1fr; } }
-  .stage-wrap { position:relative; min-height:540px; background:#070c16; }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 410px; min-height:calc(100vh - 54px); }
+  @media (max-width: 1080px) { .layout { grid-template-columns:1fr; } }
+  .stage-wrap { position:relative; min-height:560px; background:#070c16; overflow:hidden; }
   #view { width:100%; height:100%; display:block; }
-  .cam-pip { position:absolute; top:14px; right:14px; width:240px; background:rgba(6,10,18,.86); border:1px solid #334155; border-radius:8px; padding:6px; backdrop-filter:blur(6px); }
-  .cam-pip .cap { font:600 10px/1.2 monospace; color:var(--muted); display:flex; justify-content:space-between; margin-bottom:4px; }
-  #cam-canvas { width:100%; height:136px; display:block; border-radius:4px; background:#030712; }
-  .overlay-top { position:absolute; top:14px; left:14px; display:flex; gap:6px; flex-wrap:wrap; z-index:5; }
-  .btn { background:rgba(15,23,42,.88); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; }
+  /* Transparent PiP frame: live 3D Three.js Nose Camera renders directly underneath via WebGL scissor! */
+  .cam-pip { position:absolute; top:14px; right:14px; width:264px; border:1.5px solid rgba(56,189,248,.65); border-radius:8px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,.55); pointer-events:auto; background:transparent; }
+  .cam-pip .cap { font:600 10px/1.2 monospace; color:#e2e8f0; background:rgba(6,10,18,.82); display:flex; justify-content:space-between; align-items:center; padding:5px 8px; border-bottom:1px solid rgba(51,65,85,.7); }
+  .cam-viewport { position:relative; width:264px; height:198px; background:transparent; }
+  #cam-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
+  .overlay-top { position:absolute; top:14px; left:14px; display:flex; flex-direction:column; gap:6px; z-index:5; }
+  .btn-row { display:flex; gap:6px; flex-wrap:wrap; }
+  .btn { background:rgba(15,23,42,.88); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:5px 10px; font-size:12px; cursor:pointer; }
   .btn:hover, .btn.active { border-color:var(--cyan); color:#fff; background:#172b47; }
   .transport { position:absolute; left:14px; right:14px; bottom:14px; display:flex; align-items:center; gap:10px; background:rgba(15,23,42,.9); border:1px solid var(--border); border-radius:8px; padding:8px 12px; backdrop-filter:blur(6px); }
   .transport input[type=range] { flex:1; accent-color:var(--cyan); }
-  .telem-strip { position:absolute; left:14px; bottom:66px; display:flex; gap:8px; flex-wrap:wrap; pointer-events:none; }
-  .tcard { background:rgba(15,23,42,.86); border:1px solid var(--border); border-left:3px solid var(--cyan); border-radius:6px; padding:6px 10px; font:12px/1.35 monospace; min-width:190px; }
-  .sidebar { background:var(--panel); border-left:1px solid var(--border); padding:16px; overflow-y:auto; max-height:calc(100vh - 58px); }
-  @media (max-width: 1024px) { .sidebar { max-height:none; border-left:none; border-top:1px solid var(--border); } }
-  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:16px 0 8px; }
+  .telem-strip { position:absolute; left:14px; bottom:64px; display:flex; gap:8px; flex-wrap:wrap; pointer-events:none; }
+  .tcard { background:rgba(15,23,42,.88); border:1px solid var(--border); border-left:3px solid var(--cyan); border-radius:6px; padding:6px 10px; font:12px/1.35 monospace; min-width:195px; }
+  .sidebar { background:var(--panel); border-left:1px solid var(--border); padding:16px; overflow-y:auto; max-height:calc(100vh - 54px); }
+  @media (max-width: 1080px) { .sidebar { max-height:none; border-left:none; border-top:1px solid var(--border); } }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:16px 0 8px; }
   h2:first-child { margin-top:0; }
   .preset-list { display:flex; flex-direction:column; gap:6px; }
   .preset { text-align:left; width:100%; background:#0d1627; border:1px solid var(--border); border-radius:7px; padding:8px 10px; color:var(--text); cursor:pointer; }
   .preset:hover, .preset.active { border-color:var(--cyan); background:#13233d; }
   .preset .pt { font-weight:600; font-size:13px; }
   .preset .ps { font-size:11px; color:var(--muted); margin-top:2px; }
-  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:6px; }
-  th, td { text-align:right; padding:6px 5px; border-bottom:1px solid #1e2d45; }
+  table { width:100%; border-collapse:collapse; font-size:11.5px; margin-top:6px; }
+  th, td { text-align:right; padding:5px 4px; border-bottom:1px solid #1e2d45; }
   th:first-child, td:first-child { text-align:left; }
-  th { color:var(--muted); font-weight:600; font-size:11px; }
+  th { color:var(--muted); font-weight:600; font-size:10.5px; }
   .tag-ok { color:var(--green); font-weight:600; }
   .tag-warn { color:var(--amber); font-weight:600; }
   .tag-bad { color:var(--red); font-weight:600; }
@@ -53,24 +56,34 @@
   <h1><span>AI Builds Pilots</span> · AWRAS 2027 Control-Systems Eval</h1>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <span class="pill">MIT Sundai Hack #156</span>
-    <span class="pill">6-DOF Direct Elevons · Noisy Sensors · 66° Nose Cam</span>
+    <span class="pill">Direct Elevons · Noisy Sensors · Live 66° Nose Cam</span>
     <a class="pill" href="https://github.com/morakah-hub/ai-builds-pilots" target="_blank" rel="noopener">GitHub Repo ↗</a>
   </div>
 </header>
 
 <div class="layout">
-  <div class="stage-wrap">
+  <div class="stage-wrap" id="stage-wrap">
     <canvas id="view"></canvas>
-    <div class="overlay-top" id="cams">
-      <button class="btn active" data-cam="chase">Chase Cam</button>
-      <button class="btn" data-cam="fpv">Nose FPV</button>
-      <button class="btn" data-cam="ground">RC Pilot</button>
-      <button class="btn" data-cam="orbit">Orbit</button>
+    <div class="overlay-top">
+      <div class="btn-row" id="cams">
+        <button class="btn active" data-cam="chase">Chase Cam</button>
+        <button class="btn" data-cam="fpv">Nose FPV</button>
+        <button class="btn" data-cam="ground">RC Pilot</button>
+        <button class="btn" data-cam="orbit">Orbit</button>
+      </div>
+      <div class="btn-row" id="focus-bar"></div>
     </div>
-    <div class="cam-pip">
-      <div class="cap"><span>NOSE CAM 66°×51°</span><span id="cam-status">12.5 Hz · 120ms</span></div>
-      <canvas id="cam-canvas" width="228" height="136"></canvas>
+
+    <div class="cam-pip" id="cam-pip">
+      <div class="cap">
+        <span id="cam-title">LIVE 3D NOSE CAM · 66°×51°</span>
+        <span id="cam-status">12.5 Hz</span>
+      </div>
+      <div class="cam-viewport" id="cam-viewport">
+        <canvas id="cam-canvas" width="264" height="198"></canvas>
+      </div>
     </div>
+
     <div class="telem-strip" id="telem"></div>
     <div class="transport">
       <button class="btn" id="play">Pause</button>
@@ -81,11 +94,14 @@
   </div>
 
   <aside class="sidebar">
-    <h2>3D Flight Replays</h2>
+    <h2>3D Flight Replays (Click Any Scenario)</h2>
     <div class="preset-list" id="presets">Loading replays…</div>
 
-    <h2>Official Blind Leaderboard</h2>
+    <h2>Official Blind Leaderboard (Tier 1 &amp; Tier 2 OOD)</h2>
     <div id="board">Loading scores…</div>
+
+    <h2>1v1 Zero-Shot Visual Dogfight</h2>
+    <div id="dogfight-box" class="note">Loading dogfight record…</div>
 
     <h2>Key AI-Takeoff Findings</h2>
     <div class="note" id="findings">
