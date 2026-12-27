@@ -9,7 +9,8 @@ __pycache__/
 **/deps/
 **/.formatter/
 **/scratch/
-**/data/
+Training Codex/data/
+!docs/data/
 **/checkpoints/
 **/experiments/
 **/logs/

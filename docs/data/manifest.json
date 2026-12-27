@@ -1,0 +1,80 @@
+{
+  "presets": [
+    {
+      "title": "Task 1: Catapult Launch & Stepped Cruise",
+      "subtitle": "Gemini Neon trained Residual-GRU",
+      "files": [
+        {
+          "label": "Gemini Neon (GRU)",
+          "url": "./data/replays/neon_catapult_cruise_wind_best.json"
+        }
+      ]
+    },
+    {
+      "title": "Task 2: Visual 3D Gate Slalom (Nose Cam)",
+      "subtitle": "Gemini Neon trained Residual-GRU",
+      "files": [
+        {
+          "label": "Gemini Neon (GRU)",
+          "url": "./data/replays/neon_visual_gate_slalom_best.json"
+        }
+      ]
+    },
+    {
+      "title": "Task 3: AWRAS 1.3 Visual Intercept (No GPS/Airspeed)",
+      "subtitle": "Gemini Neon trained Residual-GRU",
+      "files": [
+        {
+          "label": "Gemini Neon (GRU)",
+          "url": "./data/replays/neon_visual_intercept_best.json"
+        }
+      ]
+    },
+    {
+      "title": "Task 4: 2027 Boss \u2014 Engine-Out Belly Landing",
+      "subtitle": "Gemini Neon trained Residual-GRU",
+      "files": [
+        {
+          "label": "Gemini Neon (GRU)",
+          "url": "./data/replays/neon_engine_out_belly_landing_best.json"
+        }
+      ]
+    },
+    {
+      "title": "Learning Progression: Engine-Out Landing",
+      "subtitle": "Gemini Neon Early -> Mid -> Final checkpoints (Seed 100)",
+      "files": [
+        {
+          "label": "Early (Untrained)",
+          "url": "./data/replays/neon_engine_out_belly_landing_early.json"
+        },
+        {
+          "label": "Mid (DAgger)",
+          "url": "./data/replays/neon_engine_out_belly_landing_mid.json"
+        },
+        {
+          "label": "Final (PPO)",
+          "url": "./data/replays/neon_engine_out_belly_landing_final.json"
+        }
+      ]
+    },
+    {
+      "title": "Learning Progression: Visual Intercept",
+      "subtitle": "Gemini Neon Early -> Mid -> Final checkpoints (Seed 100)",
+      "files": [
+        {
+          "label": "Early (Untrained)",
+          "url": "./data/replays/neon_visual_intercept_early.json"
+        },
+        {
+          "label": "Mid (DAgger)",
+          "url": "./data/replays/neon_visual_intercept_mid.json"
+        },
+        {
+          "label": "Final (PPO)",
+          "url": "./data/replays/neon_visual_intercept_final.json"
+        }
+      ]
+    }
+  ]
+}

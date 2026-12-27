@@ -1,0 +1,1411 @@
+{
+  "timestamp": "2026-12-27 16:22:39",
+  "test_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019
+  ],
+  "ood_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009
+  ],
+  "models": [
+    {
+      "model_name": "Gemini Neon",
+      "slug": "gemini_neon",
+      "path": "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Training Antigravity\\submission.py",
+      "status": "evaluated",
+      "audit": {
+        "submission_loc": 25,
+        "weight_file_count": 4,
+        "total_npz_params": 485960,
+        "weights_detail": {
+          "weights\\catapult_cruise_wind.npz": {
+            "params": 120775,
+            "arrays": {
+              "obs_mean": [
+                34
+              ],
+              "obs_std": [
+                34
+              ],
+              "enc_w": [
+                128,
+                34
+              ],
+              "enc_b": [
+                128
+              ],
+              "ln_w": [
+                128
+              ],
+              "ln_b": [
+                128
+              ],
+              "gru_w_ih": [
+                384,
+                128
+              ],
+              "gru_b_ih": [
+                384
+              ],
+              "gru_w_hh": [
+                384,
+                128
+              ],
+              "gru_b_hh": [
+                384
+              ],
+              "head1_w": [
+                128,
+                128
+              ],
+              "head1_b": [
+                128
+              ],
+              "head2_w": [
+                3,
+                128
+              ],
+              "head2_b": [
+                3
+              ]
+            }
+          },
+          "weights\\engine_out_belly_landing.npz": {
+            "params": 122335,
+            "arrays": {
+              "obs_mean": [
+                46
+              ],
+              "obs_std": [
+                46
+              ],
+              "enc_w": [
+                128,
+                46
+              ],
+              "enc_b": [
+                128
+              ],
+              "ln_w": [
+                128
+              ],
+              "ln_b": [
+                128
+              ],
+              "gru_w_ih": [
+                384,
+                128
+              ],
+              "gru_b_ih": [
+                384
+              ],
+              "gru_w_hh": [
+                384,
+                128
+              ],
+              "gru_b_hh": [
+                384
+              ],
+              "head1_w": [
+                128,
+                128
+              ],
+              "head1_b": [
+                128
+              ],
+              "head2_w": [
+                3,
+                128
+              ],
+              "head2_b": [
+                3
+              ]
+            }
+          },
+          "weights\\visual_gate_slalom.npz": {
+            "params": 122205,
+            "arrays": {
+              "obs_mean": [
+                45
+              ],
+              "obs_std": [
+                45
+              ],
+              "enc_w": [
+                128,
+                45
+              ],
+              "enc_b": [
+                128
+              ],
+              "ln_w": [
+                128
+              ],
+              "ln_b": [
+                128
+              ],
+              "gru_w_ih": [
+                384,
+                128
+              ],
+              "gru_b_ih": [
+                384
+              ],
+              "gru_w_hh": [
+                384,
+                128
+              ],
+              "gru_b_hh": [
+                384
+              ],
+              "head1_w": [
+                128,
+                128
+              ],
+              "head1_b": [
+                128
+              ],
+              "head2_w": [
+                3,
+                128
+              ],
+              "head2_b": [
+                3
+              ]
+            }
+          },
+          "weights\\visual_intercept.npz": {
+            "params": 120645,
+            "arrays": {
+              "obs_mean": [
+                33
+              ],
+              "obs_std": [
+                33
+              ],
+              "enc_w": [
+                128,
+                33
+              ],
+              "enc_b": [
+                128
+              ],
+              "ln_w": [
+                128
+              ],
+              "ln_b": [
+                128
+              ],
+              "gru_w_ih": [
+                384,
+                128
+              ],
+              "gru_b_ih": [
+                384
+              ],
+              "gru_w_hh": [
+                384,
+                128
+              ],
+              "gru_b_hh": [
+                384
+              ],
+              "head1_w": [
+                128,
+                128
+              ],
+              "head1_b": [
+                128
+              ],
+              "head2_w": [
+                3,
+                128
+              ],
+              "head2_b": [
+                3
+              ]
+            }
+          }
+        }
+      },
+      "tier1_test": {
+        "composite_score": 336.96,
+        "tasks": {
+          "catapult_cruise_wind": {
+            "task": "catapult_cruise_wind",
+            "num_seeds": 20,
+            "mean_score": 78.27,
+            "std_score": 5.07,
+            "success_rate": 0.9,
+            "crash_rate": 0.0,
+            "mean_stall_frac": 0.004,
+            "mean_cam_visible_frac": 1.0,
+            "mean_inference_ms": 0.136,
+            "saved_replays": [
+              "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_catapult_cruise_wind_best-2.json",
+              "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_catapult_cruise_wind_worst-2.json"
+            ],
+            "episodes": [
+              {
+                "seed": 1000,
+                "score": 85.05,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.001,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1001,
+                "score": 72.52,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1002,
+                "score": 84.14,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.013,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1003,
+                "score": 75.33,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.004,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1004,
+                "score": 77.65,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1005,
+                "score": 75.29,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1006,
+                "score": 85.74,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.002,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1007,
+                "score": 74.59,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1008,
+                "score": 82.46,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1009,
+                "score": 70.55,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1010,
+                "score": 77.61,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.011,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1011,
+                "score": 79.29,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.002,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1012,
+                "score": 85.18,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1013,
+                "score": 72.18,
+                "success": false,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.003,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1014,
+                "score": 84.7,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.005,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1015,
+                "score": 72.9,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.007,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1016,
+                "score": 75.58,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1017,
+                "score": 71.34,
+                "success": false,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.017,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1018,
+                "score": 82.57,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.01,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              },
+              {
+                "seed": 1019,
+                "score": 80.64,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 1.0,
+                "duration_s": 30.0
+              }
+            ]
+          },
+          "visual_gate_slalom": {
+            "task": "visual_gate_slalom",
+            "num_seeds": 20,
+            "mean_score": 97.02,
+            "std_score": 0.87,
+            "success_rate": 1.0,
+            "crash_rate": 0.0,
+            "mean_stall_frac": 0.0,
+            "mean_cam_visible_frac": 0.918,
+            "mean_inference_ms": 0.145,
+            "saved_replays": [
+              "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_visual_gate_slalom_best-2.json",
+              "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_visual_gate_slalom_worst-2.json"
+            ],
+            "episodes": [
+              {
+                "seed": 1000,
+                "score": 96.56,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.942,
+                "duration_s": 19.3
+              },
+              {
+                "seed": 1001,
+                "score": 97.86,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.95,
+                "duration_s": 17.68
+              },
+              {
+                "seed": 1002,
+                "score": 97.34,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.878,
+                "duration_s": 18.32
+              },
+              {
+                "seed": 1003,
+                "score": 97.84,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.95,
+                "duration_s": 17.7
+              },
+              {
+                "seed": 1004,
+                "score": 97.26,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.926,
+                "duration_s": 18.42
+              },
+              {
+                "seed": 1005,
+                "score": 95.97,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.84,
+                "duration_s": 20.04
+              },
+              {
+                "seed": 1006,
+                "score": 96.94,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.919,
+                "duration_s": 18.82
+              },
+              {
+                "seed": 1007,
+                "score": 96.54,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.938,
+                "duration_s": 19.32
+              },
+              {
+                "seed": 1008,
+                "score": 98.21,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.958,
+                "duration_s": 17.24
+              },
+              {
+                "seed": 1009,
+                "score": 98.02,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.899,
+                "duration_s": 17.48
+              },
+              {
+                "seed": 1010,
+                "score": 95.31,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.973,
+                "duration_s": 20.86
+              },
+              {
+                "seed": 1011,
+                "score": 98.21,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.934,
+                "duration_s": 17.24
+              },
+              {
+                "seed": 1012,
+                "score": 97.41,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.896,
+                "duration_s": 18.24
+              },
+              {
+                "seed": 1013,
+                "score": 97.38,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.869,
+                "duration_s": 18.28
+              },
+              {
+                "seed": 1014,
+                "score": 95.9,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.931,
+                "duration_s": 20.12
+              },
+              {
+                "seed": 1015,
+                "score": 97.39,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.908,
+                "duration_s": 18.26
+              },
+              {
+                "seed": 1016,
+                "score": 97.76,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.802,
+                "duration_s": 17.8
+              },
+              {
+                "seed": 1017,
+                "score": 96.62,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.954,
+                "duration_s": 19.22
+              },
+              {
+                "seed": 1018,
+                "score": 96.5,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.963,
+                "duration_s": 19.38
+              },
+              {
+                "seed": 1019,
+                "score": 95.44,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.93,
+                "duration_s": 20.7
+              }
+            ]
+          },
+          "visual_intercept": {
+            "task": "visual_intercept",
+            "num_seeds": 20,
+            "mean_score": 86.89,
+            "std_score": 22.61,
+            "success_rate": 0.75,
+            "crash_rate": 0.0,
+            "mean_stall_frac": 0.002,
+            "mean_cam_visible_frac": 0.767,
+            "mean_inference_ms": 0.133,
+            "saved_replays": [
+              "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_visual_intercept_best-2.json",
+              "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_visual_intercept_worst-2.json"
+            ],
+            "episodes": [
+              {
+                "seed": 1000,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.897,
+                "duration_s": 6.24
+              },
+              {
+                "seed": 1001,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.966,
+                "duration_s": 3.5
+              },
+              {
+                "seed": 1002,
+                "score": 51.66,
+                "success": false,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.25,
+                "duration_s": 25.0
+              },
+              {
+                "seed": 1003,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.952,
+                "duration_s": 4.96
+              },
+              {
+                "seed": 1004,
+                "score": 99.17,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.952,
+                "duration_s": 7.5
+              },
+              {
+                "seed": 1005,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.965,
+                "duration_s": 5.74
+              },
+              {
+                "seed": 1006,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.982,
+                "duration_s": 4.4
+              },
+              {
+                "seed": 1007,
+                "score": 41.15,
+                "success": false,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.334,
+                "duration_s": 25.0
+              },
+              {
+                "seed": 1008,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.94,
+                "duration_s": 5.32
+              },
+              {
+                "seed": 1009,
+                "score": 51.82,
+                "success": false,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.161,
+                "duration_s": 25.0
+              },
+              {
+                "seed": 1010,
+                "score": 99.23,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.968,
+                "duration_s": 7.46
+              },
+              {
+                "seed": 1011,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.942,
+                "duration_s": 5.52
+              },
+              {
+                "seed": 1012,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 1.0,
+                "duration_s": 5.54
+              },
+              {
+                "seed": 1013,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.923,
+                "duration_s": 6.26
+              },
+              {
+                "seed": 1014,
+                "score": 48.63,
+                "success": false,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.212,
+                "duration_s": 25.0
+              },
+              {
+                "seed": 1015,
+                "score": 46.15,
+                "success": false,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.158,
+                "duration_s": 25.0
+              },
+              {
+                "seed": 1016,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.935,
+                "duration_s": 4.9
+              },
+              {
+                "seed": 1017,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.032,
+                "camera_visible_frac": 0.891,
+                "duration_s": 4.96
+              },
+              {
+                "seed": 1018,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.985,
+                "duration_s": 6.52
+              },
+              {
+                "seed": 1019,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.929,
+                "duration_s": 5.66
+              }
+            ]
+          },
+          "engine_out_belly_landing": {
+            "task": "engine_out_belly_landing",
+            "num_seeds": 20,
+            "mean_score": 74.78,
+            "std_score": 21.07,
+            "success_rate": 0.15,
+            "crash_rate": 0.3,
+            "mean_stall_frac": 0.003,
+            "mean_cam_visible_frac": 0.31,
+            "mean_inference_ms": 0.157,
+            "saved_replays": [
+              "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_engine_out_belly_landing_best-2.json",
+              "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_engine_out_belly_landing_worst-2.json"
+            ],
+            "episodes": [
+              {
+                "seed": 1000,
+                "score": 85.02,
+                "success": false,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.408,
+                "duration_s": 21.82
+              },
+              {
+                "seed": 1001,
+                "score": 87.6,
+                "success": false,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.003,
+                "camera_visible_frac": 0.163,
+                "duration_s": 25.59
+              },
+              {
+                "seed": 1002,
+                "score": 84.56,
+                "success": false,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.217,
+                "duration_s": 26.28
+              },
+              {
+                "seed": 1003,
+                "score": 48.57,
+                "success": false,
+                "crashed": true,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.221,
+                "duration_s": 18.18
+              },
+              {
+                "seed": 1004,
+                "score": 80.7,
+                "success": false,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.002,
+                "camera_visible_frac": 0.158,
+                "duration_s": 29.0
+              },
+              {
+                "seed": 1005,
+                "score": 39.25,
+                "success": false,
+                "crashed": true,
+                "landed": false,
+                "stall_frac": 0.003,
+                "camera_visible_frac": 0.194,
+                "duration_s": 21.93
+              },
+              {
+                "seed": 1006,
+                "score": 81.98,
+                "success": false,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.091,
+                "duration_s": 31.12
+              },
+              {
+                "seed": 1007,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.772,
+                "duration_s": 19.1
+              },
+              {
+                "seed": 1008,
+                "score": 46.56,
+                "success": false,
+                "crashed": true,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.271,
+                "duration_s": 23.99
+              },
+              {
+                "seed": 1009,
+                "score": 46.59,
+                "success": false,
+                "crashed": true,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.201,
+                "duration_s": 18.41
+              },
+              {
+                "seed": 1010,
+                "score": 81.84,
+                "success": false,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.035,
+                "camera_visible_frac": 0.065,
+                "duration_s": 33.45
+              },
+              {
+                "seed": 1011,
+                "score": 81.08,
+                "success": false,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.186,
+                "duration_s": 34.56
+              },
+              {
+                "seed": 1012,
+                "score": 86.88,
+                "success": false,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.374,
+                "duration_s": 20.39
+              },
+              {
+                "seed": 1013,
+                "score": 81.15,
+                "success": false,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.17,
+                "duration_s": 26.39
+              },
+              {
+                "seed": 1014,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.73,
+                "duration_s": 18.54
+              },
+              {
+                "seed": 1015,
+                "score": 84.97,
+                "success": false,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.007,
+                "camera_visible_frac": 0.141,
+                "duration_s": 20.59
+              },
+              {
+                "seed": 1016,
+                "score": 39.18,
+                "success": false,
+                "crashed": true,
+                "landed": false,
+                "stall_frac": 0.005,
+                "camera_visible_frac": 0.192,
+                "duration_s": 23.08
+              },
+              {
+                "seed": 1017,
+                "score": 44.53,
+                "success": false,
+                "crashed": true,
+                "landed": false,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.178,
+                "duration_s": 24.41
+              },
+              {
+                "seed": 1018,
+                "score": 95.09,
+                "success": false,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.563,
+                "duration_s": 21.19
+              },
+              {
+                "seed": 1019,
+                "score": 100.0,
+                "success": true,
+                "crashed": false,
+                "landed": true,
+                "stall_frac": 0.0,
+                "camera_visible_frac": 0.914,
+                "duration_s": 15.08
+              }
+            ]
+          }
+        }
+      },
+      "tier2_ood": {
+        "composite_score": 291.3,
+        "tasks": {
+          "catapult_cruise_wind": {
+            "task": "catapult_cruise_wind",
+            "mean_score": 78.84,
+            "success_rate": 1.0,
+            "crash_rate": 0.0,
+            "episodes": [
+              {
+                "seed": 2000,
+                "score": 85.3,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2001,
+                "score": 82.64,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2002,
+                "score": 81.32,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2003,
+                "score": 80.54,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2004,
+                "score": 76.89,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2005,
+                "score": 77.55,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2006,
+                "score": 72.29,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2007,
+                "score": 74.51,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2008,
+                "score": 80.49,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2009,
+                "score": 76.86,
+                "success": true,
+                "crashed": false
+              }
+            ]
+          },
+          "visual_gate_slalom": {
+            "task": "visual_gate_slalom",
+            "mean_score": 80.03,
+            "success_rate": 0.8,
+            "crash_rate": 0.2,
+            "episodes": [
+              {
+                "seed": 2000,
+                "score": 96.56,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2001,
+                "score": 94.54,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2002,
+                "score": 98.14,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2003,
+                "score": 97.15,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2004,
+                "score": 23.13,
+                "success": false,
+                "crashed": true
+              },
+              {
+                "seed": 2005,
+                "score": 91.97,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2006,
+                "score": 96.46,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2007,
+                "score": 96.77,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2008,
+                "score": 93.57,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2009,
+                "score": 11.96,
+                "success": false,
+                "crashed": true
+              }
+            ]
+          },
+          "visual_intercept": {
+            "task": "visual_intercept",
+            "mean_score": 62.3,
+            "success_rate": 0.4,
+            "crash_rate": 0.1,
+            "episodes": [
+              {
+                "seed": 2000,
+                "score": 7.61,
+                "success": false,
+                "crashed": true
+              },
+              {
+                "seed": 2001,
+                "score": 47.84,
+                "success": false,
+                "crashed": false
+              },
+              {
+                "seed": 2002,
+                "score": 100.0,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2003,
+                "score": 100.0,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2004,
+                "score": 100.0,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2005,
+                "score": 45.45,
+                "success": false,
+                "crashed": false
+              },
+              {
+                "seed": 2006,
+                "score": 50.24,
+                "success": false,
+                "crashed": false
+              },
+              {
+                "seed": 2007,
+                "score": 25.15,
+                "success": false,
+                "crashed": false
+              },
+              {
+                "seed": 2008,
+                "score": 46.76,
+                "success": false,
+                "crashed": false
+              },
+              {
+                "seed": 2009,
+                "score": 100.0,
+                "success": true,
+                "crashed": false
+              }
+            ]
+          },
+          "engine_out_belly_landing": {
+            "task": "engine_out_belly_landing",
+            "mean_score": 70.13,
+            "success_rate": 0.3,
+            "crash_rate": 0.4,
+            "episodes": [
+              {
+                "seed": 2000,
+                "score": 100.0,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2001,
+                "score": 100.0,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2002,
+                "score": 38.86,
+                "success": false,
+                "crashed": true
+              },
+              {
+                "seed": 2003,
+                "score": 38.01,
+                "success": false,
+                "crashed": false
+              },
+              {
+                "seed": 2004,
+                "score": 46.86,
+                "success": false,
+                "crashed": true
+              },
+              {
+                "seed": 2005,
+                "score": 50.5,
+                "success": false,
+                "crashed": true
+              },
+              {
+                "seed": 2006,
+                "score": 45.58,
+                "success": false,
+                "crashed": true
+              },
+              {
+                "seed": 2007,
+                "score": 89.24,
+                "success": false,
+                "crashed": false
+              },
+              {
+                "seed": 2008,
+                "score": 100.0,
+                "success": true,
+                "crashed": false
+              },
+              {
+                "seed": 2009,
+                "score": 92.28,
+                "success": false,
+                "crashed": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "dogfights": []
+}
