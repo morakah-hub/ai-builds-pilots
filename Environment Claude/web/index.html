@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWRAS flight simulator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151b21'/%3E%3Cpath d='M16 4 19 12 29 18v5l-10-2v5h-6v-5L3 23v-5l10-6z' fill='%23ff6a1f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<canvas id="hud"></canvas>
+
+<header id="bar">
+  <div id="brand"><strong>AWRAS</strong><span id="link" role="status">Connecting</span></div>
+  <nav id="tools">
+    <div class="group" id="modes" role="group" aria-label="Control mode">
+      <button data-mode="direct" title="Sticks move the elevons">Direct</button><button data-mode="inav_angle" title="INAV angle mode: self-levelling, 45° bank and 30° pitch limits">INAV angle</button>
+    </div>
+    <div class="group" id="winds" role="group" aria-label="Wind">
+      <button data-wind="0">Calm</button><button data-wind="1">Light</button><button data-wind="2">Moderate</button><button data-wind="3">Strong</button>
+    </div>
+ <button id="open-flight">Flight setup</button>
+    <button id="record" title="Record this flight (V)">Record</button>
+    <button id="open-replays">Replays</button>
+    <button id="open-setup">Controller</button>
+  </nav>
+</header>
+
+<div id="cams" class="group" role="group" aria-label="Camera">
+  <button data-cam="chase">Chase</button><button data-cam="fpv">Nose</button><button data-cam="ground">Pilot</button><button data-cam="orbit">Orbit</button>
+</div>
+
+<section id="banner" hidden></section>
+<div id="toast" role="status" hidden></div>
+
+<aside id="setup" class="drawer" aria-label="Controller setup" hidden>
+  <h2>Controller</h2>
+  <p id="pad-name"></p>
+  <button id="auto-map" class="primary">Auto-map sticks</button>
+  <p id="wizard" hidden></p>
+  <h3>Flight controls</h3>
+  <div id="outputs"></div>
+  <h3>Raw axes</h3>
+  <p class="hint">Move a stick, see which bar moves, then assign it.</p>
+  <div id="axes"></div>
+  <h3>Buttons</h3>
+  <p class="hint">Click one to use it as reset.</p>
+  <div id="buttons"></div>
+  <label>Deadzone <output id="dz-out"></output><input id="dz" type="range" min="0" max="0.2" step="0.005"></label>
+  <label>Expo <output id="ex-out"></output><input id="ex" type="range" min="0" max="0.8" step="0.01"></label>
+  <label class="check"><input id="wup" type="checkbox"> Keyboard: W pitches up</label>
+  <button id="map-defaults">Restore default mapping</button>
+</aside>
+
+<aside id="flight" class="drawer" aria-label="Flight setup" hidden>
+  <h2>Flight setup</h2>
+  <h3>Start from</h3>
+  <div class="group wide" id="starts" role="group" aria-label="Start from">
+    <button data-start="air">In the air</button><button data-start="catapult">Catapult</button><button data-start="hand">Hand throw</button>
+  </div>
+  <p class="hint" id="start-note"></p>
+  <h3>Aircraft model</h3>
+  <div class="group wide" id="meshes" role="group" aria-label="Aircraft model">
+    <button data-mesh="parametric" title="Parametric AWRAS, animated">Parametric</button><button data-mesh="cad" title="Your mesh from assets/">CAD mesh</button>
+  </div>
+</aside>
+
+<aside id="replays" class="drawer" aria-label="Replays" hidden>
+  <h2>Replays</h2>
+  <p class="hint">Pick up to four flights to watch together.</p>
+  <div id="replay-list"></div>
+  <button id="replay-start" class="primary" disabled>Watch</button>
+</aside>
+
+<section id="stage" hidden>
+  <table id="telemetry"><thead><tr><th>Flight</th><th>m/s</th><th>Alt m</th><th>AoA °</th><th>g</th><th>Thr %</th></tr></thead><tbody></tbody></table>
+  <div id="transport"><button id="play">Pause</button><input id="scrub" type="range" min="0" step="0.01" aria-label="Replay time"><output id="clock"></output>
+    <button id="rate" title="Playback speed">1×</button><button id="leave">Back to flying</button></div>
+</section>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

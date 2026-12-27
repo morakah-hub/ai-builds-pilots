@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builds Pilots — AWRAS 2027 Control Benchmark</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1120'/%3E%3Cpath d='M16 4 19 12 29 18v5l-10-2v5h-6v-5L3 23v-5l10-6z' fill='%2338bdf8'/%3E%3C/svg%3E">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --bg:#0b1120; --panel:#111b2e; --border:#23334d; --text:#e2e8f0; --muted:#94a3b8; --cyan:#38bdf8; --amber:#fbbf24; --green:#4ade80; --red:#f87171; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+  header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px; background:rgba(11,17,32,.95); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+  header h1 { margin:0; font-size:18px; letter-spacing:.02em; }
+  header h1 span { color:var(--cyan); }
+  .pill { font-size:12px; padding:4px 10px; border-radius:999px; background:#17253d; border:1px solid var(--border); color:var(--muted); text-decoration:none; }
+  .pill:hover { border-color:var(--cyan); color:#fff; }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 390px; min-height:calc(100vh - 58px); }
+  @media (max-width: 1024px) { .layout { grid-template-columns:1fr; } }
+  .stage-wrap { position:relative; min-height:540px; background:#070c16; }
+  #view { width:100%; height:100%; display:block; }
+  .cam-pip { position:absolute; top:14px; right:14px; width:240px; background:rgba(6,10,18,.86); border:1px solid #334155; border-radius:8px; padding:6px; backdrop-filter:blur(6px); }
+  .cam-pip .cap { font:600 10px/1.2 monospace; color:var(--muted); display:flex; justify-content:space-between; margin-bottom:4px; }
+  #cam-canvas { width:100%; height:136px; display:block; border-radius:4px; background:#030712; }
+  .overlay-top { position:absolute; top:14px; left:14px; display:flex; gap:6px; flex-wrap:wrap; z-index:5; }
+  .btn { background:rgba(15,23,42,.88); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; }
+  .btn:hover, .btn.active { border-color:var(--cyan); color:#fff; background:#172b47; }
+  .transport { position:absolute; left:14px; right:14px; bottom:14px; display:flex; align-items:center; gap:10px; background:rgba(15,23,42,.9); border:1px solid var(--border); border-radius:8px; padding:8px 12px; backdrop-filter:blur(6px); }
+  .transport input[type=range] { flex:1; accent-color:var(--cyan); }
+  .telem-strip { position:absolute; left:14px; bottom:66px; display:flex; gap:8px; flex-wrap:wrap; pointer-events:none; }
+  .tcard { background:rgba(15,23,42,.86); border:1px solid var(--border); border-left:3px solid var(--cyan); border-radius:6px; padding:6px 10px; font:12px/1.35 monospace; min-width:190px; }
+  .sidebar { background:var(--panel); border-left:1px solid var(--border); padding:16px; overflow-y:auto; max-height:calc(100vh - 58px); }
+  @media (max-width: 1024px) { .sidebar { max-height:none; border-left:none; border-top:1px solid var(--border); } }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:16px 0 8px; }
+  h2:first-child { margin-top:0; }
+  .preset-list { display:flex; flex-direction:column; gap:6px; }
+  .preset { text-align:left; width:100%; background:#0d1627; border:1px solid var(--border); border-radius:7px; padding:8px 10px; color:var(--text); cursor:pointer; }
+  .preset:hover, .preset.active { border-color:var(--cyan); background:#13233d; }
+  .preset .pt { font-weight:600; font-size:13px; }
+  .preset .ps { font-size:11px; color:var(--muted); margin-top:2px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:6px; }
+  th, td { text-align:right; padding:6px 5px; border-bottom:1px solid #1e2d45; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted); font-weight:600; font-size:11px; }
+  .tag-ok { color:var(--green); font-weight:600; }
+  .tag-warn { color:var(--amber); font-weight:600; }
+  .tag-bad { color:var(--red); font-weight:600; }
+  .note { font-size:12px; color:var(--muted); line-height:1.45; background:#0d1627; border:1px solid var(--border); border-radius:7px; padding:10px; margin-top:10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>AI Builds Pilots</span> · AWRAS 2027 Control-Systems Eval</h1>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <span class="pill">MIT Sundai Hack #156</span>
+    <span class="pill">6-DOF Direct Elevons · Noisy Sensors · 66° Nose Cam</span>
+    <a class="pill" href="https://github.com/morakah-hub/ai-builds-pilots" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="stage-wrap">
+    <canvas id="view"></canvas>
+    <div class="overlay-top" id="cams">
+      <button class="btn active" data-cam="chase">Chase Cam</button>
+      <button class="btn" data-cam="fpv">Nose FPV</button>
+      <button class="btn" data-cam="ground">RC Pilot</button>
+      <button class="btn" data-cam="orbit">Orbit</button>
+    </div>
+    <div class="cam-pip">
+      <div class="cap"><span>NOSE CAM 66°×51°</span><span id="cam-status">12.5 Hz · 120ms</span></div>
+      <canvas id="cam-canvas" width="228" height="136"></canvas>
+    </div>
+    <div class="telem-strip" id="telem"></div>
+    <div class="transport">
+      <button class="btn" id="play">Pause</button>
+      <input id="scrub" type="range" min="0" max="1" step="0.01" value="0">
+      <span id="clock" style="font:12px monospace;min-width:92px;text-align:right">0.0s / 0.0s</span>
+      <button class="btn" id="rate">1×</button>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <h2>3D Flight Replays</h2>
+    <div class="preset-list" id="presets">Loading replays…</div>
+
+    <h2>Official Blind Leaderboard</h2>
+    <div id="board">Loading scores…</div>
+
+    <h2>Key AI-Takeoff Findings</h2>
+    <div class="note" id="findings">
+      <b>Thesis:</b> Can frontier AI agents autonomously train neural flight controllers for a custom 3D-printed flying wing (<b>AWRAS</b>) under noisy sensors, delayed vision, wind gusts, and engine failure?<br><br>
+      • <b>Gemini Neon:</b> End-to-end Residual-Skip GRU (~486k params) trained via DAgger + Recurrent PPO on RTX 3060 Ti.<br>
+      • <b>Astra 6.3:</b> V1 exposed classic white-box spec gaming; re-evaluated under strict end-to-end neural rules.<br>
+      • <b>Opus 5.6:</b> Built the 6-DOF VLM-calibrated simulator (41/41 tests), then automated safeguards blocked training policies.
+    </div>
+  </aside>
+</div>
+
+<script type="module" src="./showcase.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Python / caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Local virtualenvs / bundled packages / scratch
+**/deps/
+**/.formatter/
+**/scratch/
+**/data/
+**/checkpoints/
+**/experiments/
+**/logs/
+**/v1_hybrid_backup/
+*.zip
+*.log
+
+# Large intermediate renders (keep curated docs/videos or links)
+results_neon_preview/
+results/smoke_video.mp4

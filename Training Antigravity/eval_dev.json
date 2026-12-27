@@ -1,0 +1,401 @@
+{
+  "model_name": "Gemini Neon",
+  "split": "dev",
+  "weight_files": [
+    "weights\\catapult_cruise_wind.npz",
+    "weights\\engine_out_belly_landing.npz",
+    "weights\\visual_gate_slalom.npz",
+    "weights\\visual_intercept.npz"
+  ],
+  "composite_score": 342.25,
+  "tasks": {
+    "catapult_cruise_wind": {
+      "task": "catapult_cruise_wind",
+      "num_seeds": 8,
+      "mean_score": 77.12,
+      "std_score": 5.44,
+      "success_rate": 0.75,
+      "crash_rate": 0.0,
+      "mean_stall_frac": 0.005,
+      "mean_cam_visible_frac": 1.0,
+      "mean_inference_ms": 0.23,
+      "saved_replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_catapult_cruise_wind_best.json",
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_catapult_cruise_wind_worst.json"
+      ],
+      "episodes": [
+        {
+          "seed": 100,
+          "score": 77.24,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 101,
+          "score": 74.1,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.009,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 102,
+          "score": 71.82,
+          "success": false,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 103,
+          "score": 82.7,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.003,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 104,
+          "score": 80.14,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.011,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 105,
+          "score": 82.82,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 106,
+          "score": 66.73,
+          "success": false,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.01,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        },
+        {
+          "seed": 107,
+          "score": 81.44,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.011,
+          "camera_visible_frac": 1.0,
+          "duration_s": 30.0
+        }
+      ]
+    },
+    "visual_gate_slalom": {
+      "task": "visual_gate_slalom",
+      "num_seeds": 8,
+      "mean_score": 96.98,
+      "std_score": 0.54,
+      "success_rate": 1.0,
+      "crash_rate": 0.0,
+      "mean_stall_frac": 0.0,
+      "mean_cam_visible_frac": 0.887,
+      "mean_inference_ms": 0.253,
+      "saved_replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_visual_gate_slalom_best.json",
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_visual_gate_slalom_worst.json"
+      ],
+      "episodes": [
+        {
+          "seed": 100,
+          "score": 96.22,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.87,
+          "duration_s": 19.72
+        },
+        {
+          "seed": 101,
+          "score": 96.8,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.941,
+          "duration_s": 19.0
+        },
+        {
+          "seed": 102,
+          "score": 97.12,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.953,
+          "duration_s": 18.6
+        },
+        {
+          "seed": 103,
+          "score": 96.9,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.869,
+          "duration_s": 18.88
+        },
+        {
+          "seed": 104,
+          "score": 96.48,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.942,
+          "duration_s": 19.4
+        },
+        {
+          "seed": 105,
+          "score": 96.88,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.915,
+          "duration_s": 18.9
+        },
+        {
+          "seed": 106,
+          "score": 98.1,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.825,
+          "duration_s": 17.38
+        },
+        {
+          "seed": 107,
+          "score": 97.36,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.781,
+          "duration_s": 18.3
+        }
+      ]
+    },
+    "visual_intercept": {
+      "task": "visual_intercept",
+      "num_seeds": 8,
+      "mean_score": 86.41,
+      "std_score": 23.4,
+      "success_rate": 0.75,
+      "crash_rate": 0.0,
+      "mean_stall_frac": 0.004,
+      "mean_cam_visible_frac": 0.752,
+      "mean_inference_ms": 0.269,
+      "saved_replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_visual_intercept_best.json",
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_visual_intercept_worst.json"
+      ],
+      "episodes": [
+        {
+          "seed": 100,
+          "score": 99.6,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.003,
+          "camera_visible_frac": 0.812,
+          "duration_s": 7.24
+        },
+        {
+          "seed": 101,
+          "score": 44.81,
+          "success": false,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.225,
+          "duration_s": 25.0
+        },
+        {
+          "seed": 102,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.936,
+          "duration_s": 4.98
+        },
+        {
+          "seed": 103,
+          "score": 46.96,
+          "success": false,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.231,
+          "duration_s": 25.0
+        },
+        {
+          "seed": 104,
+          "score": 99.87,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.91,
+          "duration_s": 7.08
+        },
+        {
+          "seed": 105,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.938,
+          "duration_s": 5.2
+        },
+        {
+          "seed": 106,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.029,
+          "camera_visible_frac": 1.0,
+          "duration_s": 4.2
+        },
+        {
+          "seed": 107,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.96,
+          "duration_s": 4.52
+        }
+      ]
+    },
+    "engine_out_belly_landing": {
+      "task": "engine_out_belly_landing",
+      "num_seeds": 8,
+      "mean_score": 81.74,
+      "std_score": 21.85,
+      "success_rate": 0.375,
+      "crash_rate": 0.25,
+      "mean_stall_frac": 0.0,
+      "mean_cam_visible_frac": 0.44,
+      "mean_inference_ms": 0.247,
+      "saved_replays": [
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_engine_out_belly_landing_best.json",
+        "C:\\Users\\rkhmh\\Downloads\\AI EVALS HACK MIT 2027\\Environment Claude\\replays\\gemini_neon_engine_out_belly_landing_worst.json"
+      ],
+      "episodes": [
+        {
+          "seed": 100,
+          "score": 81.23,
+          "success": false,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.243,
+          "duration_s": 34.0
+        },
+        {
+          "seed": 101,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.56,
+          "duration_s": 17.04
+        },
+        {
+          "seed": 102,
+          "score": 45.42,
+          "success": false,
+          "crashed": true,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.504,
+          "duration_s": 25.41
+        },
+        {
+          "seed": 103,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.47,
+          "duration_s": 19.94
+        },
+        {
+          "seed": 104,
+          "score": 100.0,
+          "success": true,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.878,
+          "duration_s": 22.43
+        },
+        {
+          "seed": 105,
+          "score": 88.74,
+          "success": false,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.066,
+          "duration_s": 25.83
+        },
+        {
+          "seed": 106,
+          "score": 93.16,
+          "success": false,
+          "crashed": false,
+          "landed": true,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.295,
+          "duration_s": 23.11
+        },
+        {
+          "seed": 107,
+          "score": 45.39,
+          "success": false,
+          "crashed": true,
+          "landed": false,
+          "stall_frac": 0.0,
+          "camera_visible_frac": 0.502,
+          "duration_s": 15.18
+        }
+      ]
+    }
+  }
+}
