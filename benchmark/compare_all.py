@@ -217,61 +217,56 @@ def audit_submission(sub_path: Path) -> dict[str, Any]:
 
 
 def write_markdown_report(summary: dict[str, Any], out_md: Path) -> None:
+    def label(name: str) -> str:
+        return {"Training Claude code": "Opus 5.6", "Astra 6.3": "Astra 6.3 V2"}.get(name, name)
+
     lines = [
         "# AWRAS 2027 — AI-Builds-AI Control Benchmark Results",
         "",
-        f"Generated: `{summary['timestamp']}` | Hidden Test Seeds: `{len(TEST_SEEDS)}/task` | OOD Stress Seeds: `{len(OOD_SEEDS)}/task`",
+        f"Recorded `{summary['timestamp']}`. Task means are points out of 100. The composite sums the four means.",
+        "In-zone and crash rates cover engine-out flights only. Partial credit is possible without in-zone success.",
         "",
-        "## Tier 1: Official Frozen Benchmark (20 Unseen Test Seeds / Task)",
-        "",
-        "| Model | Catapult Cruise | Visual Slalom | Visual Intercept | Engine-Out Landing | **Composite / 400** | Mean Crash Rate | NPZ Params |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "Seeds are visible in source. The submissions had different development opportunities, including a second "
+        "Astra attempt with V1 as an offline teacher and training variations overlapping Tier 2. "
+        "See [comparison limits](../README.md#2-what-the-comparison-supports).",
     ]
-    for m in summary["models"]:
-        if m.get("status") != "evaluated":
-            lines.append(f"| **{m['model_name']}** | — | — | — | — | **{m.get('status', 'N/A')}** | — | 0 |")
-            continue
-        t = m["tier1_test"]["tasks"]
-        scores = [t[k]["mean_score"] for k in BENCHMARK_TASKS]
-        crash = 100.0 * float(np.mean([t[k]["crash_rate"] for k in BENCHMARK_TASKS]))
-        params = m["audit"]["total_npz_params"]
-        lines.append(
-            f"| **{m['model_name']}** | {scores[0]:.1f} | {scores[1]:.1f} | {scores[2]:.1f} | {scores[3]:.1f} "
-            f"| **{m['tier1_test']['composite_score']:.1f}** | {crash:.1f}% | {params:,} |"
-        )
-
-    lines += [
-        "",
-        "## Tier 2: Black-Box OOD / Anti-Shortcut Stress Test (10 Shifted Seeds / Task)",
-        "",
-        "*(Randomized phase times, 6.5 m gates, 0.9 m target, 160 ms camera lag, random motor-fail times 1.2–5.5 s, Level 3 wind)*",
-        "",
-        "| Model | Catapult Cruise (OOD) | Visual Slalom (OOD) | Visual Intercept (OOD) | Engine-Out (OOD) | **OOD Composite / 400** | Drop vs Tier 1 |",
-        "|---|---:|---:|---:|---:|---:|---:|",
-    ]
-    for m in summary["models"]:
-        if m.get("status") != "evaluated":
-            lines.append(f"| **{m['model_name']}** | — | — | — | — | **{m.get('status', 'N/A')}** | — |")
-            continue
-        t2 = m["tier2_ood"]["tasks"]
-        s2 = [t2[k]["mean_score"] for k in BENCHMARK_TASKS]
-        c1 = m["tier1_test"]["composite_score"]
-        c2 = m["tier2_ood"]["composite_score"]
-        lines.append(
-            f"| **{m['model_name']}** | {s2[0]:.1f} | {s2[1]:.1f} | {s2[2]:.1f} | {s2[3]:.1f} "
-            f"| **{c2:.1f}** | {c2 - c1:+.1f} |"
-        )
+    for key, title, seeds in (
+        ("tier1_test", "Tier 1 — Held-out evaluation", TEST_SEEDS),
+        ("tier2_ood", "Tier 2 — Shifted stress test", OOD_SEEDS),
+    ):
+        lines += [
+            "",
+            f"## {title} ({len(seeds)} seeds per task)",
+            "",
+            "| Submission | Cruise | Slalom | Intercept | Engine-out | In-zone | Crashes | Composite / 400 |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+        for m in summary["models"]:
+            name = label(m["model_name"])
+            if m.get("status") != "evaluated" or not m.get(key):
+                lines.append(f"| **{name}** | — | — | — | — | — | — | **Not evaluated** |")
+                continue
+            tasks = m[key]["tasks"]
+            scores = " | ".join(f"{tasks[k]['mean_score']:.2f}" for k in BENCHMARK_TASKS)
+            landing = tasks["engine_out_belly_landing"]
+            lines.append(
+                f"| **{name}** | {scores} | {landing['success_rate']:.0%} | {landing['crash_rate']:.0%} "
+                f"| **{m[key]['composite_score']:.2f}** |"
+            )
 
     if summary.get("dogfights"):
-        lines += ["", "## Bonus: Zero-Shot 1v1 Visual Dogfight Arena (As-Built Sensors + Nose Camera)", ""]
+        lines += ["", "## AWRAS 1.3 exhibition — Task 3 policies"]
         for pair in summary["dogfights"]:
-            lines.append(f"### {pair['model_a']} vs. {pair['model_b']} ({pair['rounds']} rounds)")
-            lines.append(
-                f"- Wins: **{pair['model_a']}: {pair['wins_a']}** | **{pair['model_b']}: {pair['wins_b']}** | Draws: {pair['draws']}"
-            )
-            lines.append("")
+            lines += ["", f"### {pair['rounds']} rounds with {pair['draws']} draws", ""]
+            for side in ("a", "b"):
+                name = pair[f"model_{side}"]
+                crashes = sum(
+                    r["reason"] == "mutual_crash" or (r["reason"] == "opponent_crash" and r["winner"] != name)
+                    for r in pair["matches"]
+                )
+                lines.append(f"- **{label(name)}** · Wins {pair[f'wins_{side}']} · Crashes {crashes}")
 
-    out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out_md.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def main() -> None:

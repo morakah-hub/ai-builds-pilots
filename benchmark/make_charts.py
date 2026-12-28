@@ -42,15 +42,15 @@ def make_scores_chart() -> None:
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
 
-    d.text((60, 36), "Official Blind Evaluation: Tier-1 Hidden Test vs. Tier-2 OOD Stress", fill=TEXT, font=font(34, True))
-    d.text((60, 82), "20 unseen test seeds/task (T1) & 10 black-box shifted seeds/task (OOD) · Opus 5.6: 0/400 (Safeguard Refused)", fill=MUTED, font=font(20))
+    d.text((60, 36), "Mean task scores out of 100", fill=TEXT, font=font(34, True))
+    d.text((60, 82), "Tier 1 · 20 held-out flights per task      Tier 2 · 10 shifted flights per task", fill=MUTED, font=font(20))
 
     # Legend
     leg = [
-        ("Astra 6.3 V2 — Tier 1 Test", AMBER),
-        ("Astra 6.3 V2 — Tier 2 OOD", AMBER_DIM),
-        ("Gemini Neon — Tier 1 Test", CYAN),
-        ("Gemini Neon — Tier 2 OOD", CYAN_DIM),
+        ("Astra 6.3 V2 — Tier 1", AMBER),
+        ("Astra 6.3 V2 — Tier 2", AMBER_DIM),
+        ("Gemini Neon — Tier 1", CYAN),
+        ("Gemini Neon — Tier 2", CYAN_DIM),
     ]
     lx = 60
     for label, col in leg:
@@ -66,10 +66,10 @@ def make_scores_chart() -> None:
         d.text((42, yy - 12), f"{v:3d}", fill=MUTED, font=font(18, mono=True))
 
     tasks = [
-        ("T1: Catapult\nCruise Wind", [79.7, 79.8, 78.3, 78.8], "0% crash"),
-        ("T2: Visual\nGate Slalom", [96.7, 93.7, 97.0, 80.0], "66° Nose Cam"),
-        ("T3: Visual\nIntercept", [93.9, 85.9, 86.9, 62.3], "No GPS/Airspeed"),
-        ("T4: Engine-Out\nBelly Landing", [97.4, 82.7, 74.8, 70.1], "30-40% OOD CRASH!"),
+        ("Catapult\nCruise Wind", [79.7, 79.8, 78.3, 78.8], "0% crash"),
+        ("Visual\nGate Slalom", [96.7, 93.7, 97.0, 80.0], "66° Nose Cam"),
+        ("Visual\nIntercept", [93.9, 85.9, 86.9, 62.3], "No GPS/Airspeed"),
+        ("Engine-Out\nBelly Landing", [97.4, 82.7, 74.8, 70.1], "Tier 2 crashes · Astra 3, Neon 4"),
     ]
     cols = [AMBER, AMBER_DIM, CYAN, CYAN_DIM]
     group_w = (x1 - x0) / len(tasks)
@@ -87,14 +87,14 @@ def make_scores_chart() -> None:
         # X-axis label
         for li, line in enumerate(name.split("\n")):
             d.text((gx - 80, y1 + 16 + li * 24), line, fill=TEXT, font=font(20, True))
-        note_col = RED if "CRASH" in note else MUTED
-        d.text((gx - 85, y1 + 70), note, fill=note_col, font=font(16, True))
+        note_col = RED if "crashes" in note else MUTED
+        d.text((gx, y1 + 70), note, fill=note_col, font=font(16, True), anchor="mt")
 
     # Composite callout pill at top-right
     d.rounded_rectangle([W - 430, 26, W - 40, 108], radius=12, fill=CARD, outline=GRID, width=2)
     d.text((W - 410, 38), "COMPOSITE / 400", fill=MUTED, font=font(15, True))
-    d.text((W - 410, 62), "Astra V2: 367.7 (342.1 OOD)", fill=AMBER, font=font(20, True, mono=True))
-    d.text((W - 410, 84), "Neon:     337.0 (291.3 OOD)", fill=CYAN, font=font(20, True, mono=True))
+    d.text((W - 410, 62), "Astra V2: 367.7 (342.1 Tier 2)", fill=AMBER, font=font(20, True, mono=True))
+    d.text((W - 410, 84), "Neon:     337.0 (291.3 Tier 2)", fill=CYAN, font=font(20, True, mono=True))
 
     img.save(OUT / "chart_scores.png")
 
@@ -104,13 +104,16 @@ def make_dogfights_chart() -> None:
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
 
-    d.text((60, 36), "The Multi-Agent Plot Twist: Single-Agent Score != Combat Survival", fill=TEXT, font=font(34, True))
-    d.text((60, 82), "Three independent 1v1 combat series between Gemini Neon (PPO + PFSP Self-Play) and Astra 6.3 (DAgger + ES)", fill=MUTED, font=font(20))
+    d.text((60, 36), "Round outcomes by event", fill=TEXT, font=font(34, True))
+    d.text((60, 82), "AWRAS 1.3 used the intercept controllers. The two AWRAS-X series used separately trained fighters.", fill=MUTED, font=font(20))
 
     series = [
-        ("1. AWRAS 1.3 Zero-Shot Dogfight", "Task 3 Visual Intercept policies · No GPS/Airspeed · Gun-cone lock or terrain crash", 3, 1, 2, "Neon's <9m floor guard survived; Astra crashed twice!"),
-        ("2. AWRAS-X Head-On Neutral Merge", "180 m/s Laser-Tag Bolts · 4 Hits = KO · Identical head-on spawns (Seeds 7000-7006)", 0, 7, 0, "Astra evolved an ultra-fast 1.5-1.9s quick-draw snipe (3x 25-0!)"),
-        ("3. AWRAS-X Off-Axis Random Spawns", "180 m/s Laser-Tag Bolts · Randomized angles/positions (Seeds 8100-8106)", 4, 2, 1, "Off-axis spawns broke quick-draw; Neon's PFSP self-play flipped it!"),
+        ("1. AWRAS 1.3 exhibition", "Task 3 policies · Six rounds · Seeds 5000–5005", 3, 1, 2,
+         "One lock win each and two timeout draws. Astra crashed twice (R5 and R6). Neon had no crashes."),
+        ("2. AWRAS-X head-on laser tag", "Seven rounds · Seeds 7000–7006", 0, 7, 0,
+         "All seven rounds ended in a knockout between 1.48 and 1.92 seconds."),
+        ("3. AWRAS-X off-axis laser tag", "Seven rounds · Seeds 8100–8106", 4, 2, 1,
+         "Round 4 ended in a mutual knockout."),
     ]
 
     # Legend
@@ -143,7 +146,7 @@ def make_dogfights_chart() -> None:
             d.rectangle([bx0 + w_n + w_d, by0, bx1, by1], fill=AMBER)
             d.text((bx0 + w_n + w_d + 14, by0 + 10), f"Astra 6.3: {wa}", fill=(9, 14, 24), font=font(20, True))
 
-        d.text((88, y + 132), f"Takeaway: {note}", fill=GREEN if wn > wa else AMBER, font=font(17, True))
+        d.text((88, y + 132), note, fill=TEXT, font=font(17, True))
         y += 186
 
     img.save(OUT / "chart_dogfights.png")
@@ -154,8 +157,8 @@ def make_learning_chart() -> None:
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
 
-    d.text((60, 36), "How AI Built AI: Learning Progression & Pure RL Lift (Gemini Neon)", fill=TEXT, font=font(34, True))
-    d.text((60, 82), "Real dev-score trajectories from Training Antigravity/training_log.csv (RTX 3060 Ti, DAgger -> Recurrent PPO)", fill=MUTED, font=font(20))
+    d.text((60, 36), "Gemini Neon development scores by training step", fill=TEXT, font=font(34, True))
+    d.text((60, 82), "Each dot is a logged evaluation. Labels show the highest logged score for each task.", fill=MUTED, font=font(20))
 
     rows_by_task: dict[str, list[tuple[float, float]]] = {}
     with (ROOT / "Training Antigravity" / "training_log.csv").open(encoding="utf-8") as f:
@@ -164,10 +167,10 @@ def make_learning_chart() -> None:
             rows_by_task.setdefault(t, []).append((float(r["step"]) / 1e6, float(r["dev_score"])))
 
     palette = {
-        "catapult_cruise_wind": (CYAN, "T1 Catapult Cruise (0.5 -> 77.1)"),
-        "visual_gate_slalom": (GREEN, "T2 Visual Gate Slalom (0.8 -> 97.0)"),
-        "visual_intercept": (AMBER, "T3 Visual Intercept (11.6 -> 86.4)"),
-        "engine_out_belly_landing": (RED, "T4 Engine-Out Boss (23.5 -> 60.7 BC -> 81.7 PPO!)"),
+        "catapult_cruise_wind": (CYAN, "Cruise · best 77.1"),
+        "visual_gate_slalom": (GREEN, "Slalom · best 97.0"),
+        "visual_intercept": (AMBER, "Intercept · best 86.4"),
+        "engine_out_belly_landing": (RED, "Engine-out · best 81.7"),
     }
 
     lx = 60
@@ -191,18 +194,17 @@ def make_learning_chart() -> None:
 
     for task, pts in rows_by_task.items():
         col = palette[task][0]
-        # Plot running best + actual curve smoothly
+        # Connect successive logged evaluations.
         screen = [(x0 + (s / max_m) * (x1 - x0), y1 - (sc / 100.0) * (y1 - y0)) for s, sc in pts]
         if len(screen) >= 2:
             d.line(screen, fill=col, width=4)
         for px, py in screen:
             d.ellipse([px - 4, py - 4, px + 4, py + 4], fill=col)
 
-    # Callout box highlighting +21 pt pure PPO jump on Boss Level
-    d.rounded_rectangle([870, 205, W - 95, 315], radius=12, fill=CARD, outline=RED, width=2)
-    d.text((892, 220), "BOSS LEVEL PURE PPO LIFT", fill=RED, font=font(18, True))
-    d.text((892, 248), "Early random: 23.5 (100% crash)", fill=MUTED, font=font(17))
-    d.text((892, 274), "After DAgger: 60.7 -> PPO: 81.7 (+21.0 pts!)", fill=TEXT, font=font(18, True))
+    d.rounded_rectangle([870, 495, W - 95, 605], radius=12, fill=CARD, outline=RED, width=2)
+    d.text((892, 510), "ENGINE-OUT DEVELOPMENT POINTS", fill=RED, font=font(18, True))
+    d.text((892, 538), "Best logged score · 81.74 at step 596,653", fill=TEXT, font=font(17))
+    d.text((892, 564), "Last logged score · 76.26 at step 1,101,783", fill=TEXT, font=font(17))
 
     img.save(OUT / "chart_learning.png")
 

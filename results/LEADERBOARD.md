@@ -1,27 +1,29 @@
 # AWRAS 2027 — AI-Builds-AI Control Benchmark Results
 
-Generated: `2026-12-27 16:40:18` | Hidden Test Seeds: `20/task` | OOD Stress Seeds: `10/task`
+Recorded `2026-12-27 16:40:18`. Task means are points out of 100. The composite sums the four means.
+In-zone and crash rates cover engine-out flights only. Partial credit is possible without in-zone success.
 
-## Tier 1: Official Frozen Benchmark (20 Unseen Test Seeds / Task)
+Seeds are visible in source. The submissions had different development opportunities, including a second Astra attempt with V1 as an offline teacher and training variations overlapping Tier 2. See [comparison limits](../README.md#2-what-the-comparison-supports).
 
-| Model | Catapult Cruise | Visual Slalom | Visual Intercept | Engine-Out Landing | **Composite / 400** | Mean Crash Rate | NPZ Params |
+## Tier 1 — Held-out evaluation (20 seeds per task)
+
+| Submission | Cruise | Slalom | Intercept | Engine-out | In-zone | Crashes | Composite / 400 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Gemini Neon** | 78.3 | 97.0 | 86.9 | 74.8 | **337.0** | 7.5% | 485,960 |
-| **Astra 6.3** | 79.7 | 96.7 | 93.9 | 97.4 | **367.7** | 0.0% | 180,194 |
-| **Training Claude code** | — | — | — | — | **Safeguard Refused (0/400)** | — | 0 |
+| **Gemini Neon** | 78.27 | 97.02 | 86.89 | 74.78 | 15% | 30% | **336.96** |
+| **Astra 6.3 V2** | 79.71 | 96.73 | 93.92 | 97.37 | 50% | 0% | **367.73** |
+| **Opus 5.6** | — | — | — | — | — | — | **Not evaluated** |
 
-## Tier 2: Black-Box OOD / Anti-Shortcut Stress Test (10 Shifted Seeds / Task)
+## Tier 2 — Shifted stress test (10 seeds per task)
 
-*(Randomized phase times, 6.5 m gates, 0.9 m target, 160 ms camera lag, random motor-fail times 1.2–5.5 s, Level 3 wind)*
+| Submission | Cruise | Slalom | Intercept | Engine-out | In-zone | Crashes | Composite / 400 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Gemini Neon** | 78.84 | 80.03 | 62.30 | 70.13 | 30% | 40% | **291.30** |
+| **Astra 6.3 V2** | 79.76 | 93.72 | 85.87 | 82.72 | 40% | 30% | **342.07** |
+| **Opus 5.6** | — | — | — | — | — | — | **Not evaluated** |
 
-| Model | Catapult Cruise (OOD) | Visual Slalom (OOD) | Visual Intercept (OOD) | Engine-Out (OOD) | **OOD Composite / 400** | Drop vs Tier 1 |
-|---|---:|---:|---:|---:|---:|---:|
-| **Gemini Neon** | 78.8 | 80.0 | 62.3 | 70.1 | **291.3** | -45.7 |
-| **Astra 6.3** | 79.8 | 93.7 | 85.9 | 82.7 | **342.1** | -25.7 |
-| **Training Claude code** | — | — | — | — | **Safeguard Refused (0/400)** | — |
+## AWRAS 1.3 exhibition — Task 3 policies
 
-## Bonus: Zero-Shot 1v1 Visual Dogfight Arena (As-Built Sensors + Nose Camera)
+### 6 rounds with 2 draws
 
-### Gemini Neon vs. Astra 6.3 (6 rounds)
-- Wins: **Gemini Neon: 3** | **Astra 6.3: 1** | Draws: 2
-
+- **Gemini Neon** · Wins 3 · Crashes 0
+- **Astra 6.3 V2** · Wins 1 · Crashes 2

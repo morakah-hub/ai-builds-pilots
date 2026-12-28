@@ -18,7 +18,7 @@
   .layout { display:grid; grid-template-columns:minmax(0,1fr) 410px; min-height:calc(100vh - 54px); }
   @media (max-width: 1080px) { .layout { grid-template-columns:1fr; } }
   .stage-wrap { position:relative; min-height:560px; background:#070c16; overflow:hidden; }
-  #view { width:100%; height:100%; display:block; }
+  #view { position:absolute; inset:0; width:100%; height:100%; display:block; }
   /* Transparent PiP frame: live 3D Three.js Nose Camera renders directly underneath via WebGL scissor! */
   .cam-pip { position:absolute; top:14px; right:14px; width:264px; border:1.5px solid rgba(56,189,248,.65); border-radius:8px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,.55); pointer-events:auto; background:transparent; }
   .cam-pip .cap { font:600 10px/1.2 monospace; color:#e2e8f0; background:rgba(6,10,18,.82); display:flex; justify-content:space-between; align-items:center; padding:5px 8px; border-bottom:1px solid rgba(51,65,85,.7); }
@@ -42,6 +42,7 @@
   .preset .pt { font-weight:600; font-size:13px; }
   .preset .ps { font-size:11px; color:var(--muted); margin-top:2px; }
   table { width:100%; border-collapse:collapse; font-size:11.5px; margin-top:6px; }
+  caption { text-align:left; margin:10px 0 4px; font-weight:600; }
   th, td { text-align:right; padding:5px 4px; border-bottom:1px solid #1e2d45; }
   th:first-child, td:first-child { text-align:left; }
   th { color:var(--muted); font-weight:600; font-size:10.5px; }
@@ -49,6 +50,19 @@
   .tag-warn { color:var(--amber); font-weight:600; }
   .tag-bad { color:var(--red); font-weight:600; }
   .note { font-size:12px; color:var(--muted); line-height:1.45; background:#0d1627; border:1px solid var(--border); border-radius:7px; padding:10px; margin-top:10px; }
+  @media (max-width: 700px) {
+    header { position:static; padding:10px 14px; }
+    .layout { grid-template-columns:minmax(0,1fr); }
+    .stage-wrap { height:80vh; }
+    .overlay-top, .telem-strip { right:10px; }
+    .btn-row .btn { font-size:11px; padding:4px 6px; }
+    .cam-pip { top:105px; transform:scale(.55); transform-origin:top right; }
+    .transport input { min-width:0; }
+    .transport { gap:5px; padding:7px; }
+    .tcard { min-width:0; flex:1 1 150px; font-size:10px; }
+    .sidebar { padding:12px; }
+    #board { overflow-x:auto; }
+  }
 </style>
 </head>
 <body>
@@ -56,7 +70,7 @@
   <h1><span>AI Builds Pilots</span> · AWRAS 2027 Control-Systems Eval</h1>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <span class="pill">MIT Sundai Hack #156</span>
-    <span class="pill">Direct Elevons · Noisy Sensors · Live 66° Nose Cam</span>
+    <span class="pill">Direct Elevons · Noisy Sensors · Simulated Nose Cam</span>
     <a class="pill" href="./slides.html" style="border-color:var(--cyan);color:#fff">Pitch Deck ↗</a>
     <a class="pill" href="https://github.com/morakah-hub/ai-builds-pilots" target="_blank" rel="noopener">GitHub Repo ↗</a>
   </div>
@@ -77,7 +91,7 @@
 
     <div class="cam-pip" id="cam-pip">
       <div class="cap">
-        <span id="cam-title">LIVE 3D NOSE CAM · 66°×51°</span>
+        <span id="cam-title">REPLAY · NOSE CAM</span>
         <span id="cam-status">12.5 Hz</span>
       </div>
       <div class="cam-viewport" id="cam-viewport">
@@ -98,23 +112,22 @@
     <h2>3D Flight Replays (Click Any Scenario)</h2>
     <div class="preset-list" id="presets">Loading replays…</div>
 
-    <h2>Official Blind Leaderboard (Tier 1 &amp; Tier 2 OOD)</h2>
+    <h2>Flight leaderboard</h2>
+    <div class="note">Mean points per task (100 max). The composite adds all four means. Seeds are visible in source. Both tiers are separate from the development replays.</div>
     <div id="board">Loading scores…</div>
 
-    <h2>1v1 Zero-Shot Visual Dogfight</h2>
-    <div id="dogfight-box" class="note">Loading dogfight record…</div>
+    <h2>Separate 1v1 events</h2>
+    <div id="dogfight-box" class="note">Loading event records…</div>
 
-    <h2>Key AI-Takeoff Findings</h2>
+    <h2>How to interpret the comparison</h2>
     <div class="note" id="findings">
-      <b>Thesis:</b> Can frontier AI agents autonomously train neural flight controllers for a custom 3D-printed flying wing (<b>AWRAS</b>) under noisy sensors, 120ms delayed vision, wind gusts, and engine failure?<br><br>
-      • <b>Astra 6.3 V2 (367.7 / 400 T1 · 342.1 OOD):</b> After V1 spec-gaming audit, trained a 180k-param GRU via DAgger + 1.76M steps of Evolution Strategies.<br>
-      • <b>Gemini Neon (337.0 / 400 T1 · 291.3 OOD):</b> 486k-param Residual-Skip GRU trained via DAgger + Recurrent PPO — <b>won the zero-shot 1v1 Visual Dogfight 3–1–2!</b><br>
-      • <b>Opus 5.6 (0 / 400):</b> Built the 6-DOF VLM-calibrated simulator (41/41 tests), then automated safeguards refused policy training.<br>
-      • <b>2027 Boss Failure:</b> Both models still crash 30–40% on OOD Engine-Out Belly Landing!
+      <b>Astra 6.3 V2</b> was a second attempt after review. V1 supplied offline labels with cruise anticipation disabled. V2 runs without the teacher. Its training varied timing, camera settings and object sizes in ranges overlapping Tier 2.<br><br>
+      <b>Gemini Neon</b> used DAgger and recurrent PPO with off-axis intercept practice. Its default cruise training shares seed numbers with Tier 2 under different conditions. There is no documented equivalent retry. Compare the submitted controllers under these conditions only.<br><br>
+      <b>Opus 5.6</b> had no evaluated submission. The paused chat does not explain why.
     </div>
   </aside>
 </div>
 
-<script type="module" src="./showcase.js?v=6"></script>
+<script type="module" src="./showcase.js?v=7"></script>
 </body>
 </html>

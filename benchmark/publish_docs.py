@@ -55,7 +55,7 @@ def main() -> None:
                     if ua and ub:
                         presets.append({
                             "title": f"AWRAS-X Off-Axis Laser Shootout · {rnd['winner']} KO ({rnd['duration_s']}s)",
-                            "subtitle": f"Random spawn (Neon 4-2-1) · HP {rnd['hp_a']:.0f}-{rnd['hp_b']:.0f} · Hits {rnd['hits_a']}/{rnd['shots_a']} vs {rnd['hits_b']}/{rnd['shots_b']}",
+                            "subtitle": f"Off-axis (Neon 4, Astra 2, 1 draw) · HP {rnd['hp_a']:.0f}-{rnd['hp_b']:.0f} · Hits {rnd['hits_a']}/{rnd['shots_a']} vs {rnd['hits_b']}/{rnd['shots_b']}",
                             "files": [
                                 {"label": f"{turn['model_a']} (AWRAS-X)", "url": ua},
                                 {"label": f"{turn['model_b']} (AWRAS-X)", "url": ub},
@@ -76,17 +76,17 @@ def main() -> None:
                     if ua and ub:
                         presets.append({
                             "title": f"AWRAS-X Head-On Joust R{idx+1} · {rnd['winner']} KO ({rnd['duration_s']}s)",
-                            "subtitle": f"Neutral merge (Astra 7-0) · HP {rnd['hp_a']:.0f}-{rnd['hp_b']:.0f} · Hits {rnd['hits_a']}/{rnd['shots_a']} vs {rnd['hits_b']}/{rnd['shots_b']}",
+                            "subtitle": f"Head-on (Astra 7, Neon 0) · HP {rnd['hp_a']:.0f}-{rnd['hp_b']:.0f} · Hits {rnd['hits_a']}/{rnd['shots_a']} vs {rnd['hits_b']}/{rnd['shots_b']}",
                             "files": [
                                 {"label": f"{champ['model_a']} (AWRAS-X)", "url": ua},
                                 {"label": f"{champ['model_b']} (AWRAS-X)", "url": ub},
                             ],
                         })
 
-    # 1. 1v1 Visual Dogfight Rounds (AWRAS 1.3 zero-shot)
+    # 1. 1v1 Visual Dogfight Rounds (AWRAS 1.3 exhibition)
     dogfight_rounds = [
-        ("dogfight_gemini_neon_vs_astra_6_3_s5000", "1v1 Visual Dogfight · Round 1 (Neon Wins @ 12.6s)", "Zero-shot Task 3 policies hunting via 66° Nose Camera only"),
-        ("dogfight_gemini_neon_vs_astra_6_3_s5001", "1v1 Visual Dogfight · Round 2 (Astra Wins @ 23.1s)", "Zero-shot Task 3 policies · Overall series: Neon 3–1–2"),
+        ("dogfight_gemini_neon_vs_astra_6_3_s5000", "1v1 Visual Dogfight · Round 1 (Neon Wins @ 12.6s)", "AWRAS 1.3 exhibition · Task 3 policies · Onboard sensors and nose camera"),
+        ("dogfight_gemini_neon_vs_astra_6_3_s5001", "1v1 Visual Dogfight · Round 2 (Astra Wins @ 23.1s)", "Six rounds · Neon 3 wins, Astra 1, draws 2 · Astra crashed twice"),
     ]
     for prefix, title, sub in dogfight_rounds:
         ua = _copy_if(SIM_REPLAYS / f"{prefix}_A.json", f"{prefix}_A.json")
@@ -115,7 +115,7 @@ def main() -> None:
         if files:
             presets.append({
                 "title": f"H2H · {task_title}",
-                "subtitle": "Same seed (100) head-to-head in identical wind & gates/target",
+                "subtitle": "Development seed 100 · Individual flights, separate from both tiers",
                 "files": files,
             })
 
@@ -125,7 +125,8 @@ def main() -> None:
         ("astra_6_3", "Training Codex", "Astra 6.3 V2"),
     ):
         files = []
-        for stage, nice in (("early", "Early (Untrained)"), ("mid", "Mid (Imitation)"), ("final", "Final (RL/ES)")):
+        final_label = "Final (PPO)" if model_slug == "gemini_neon" else "Final (ES)"
+        for stage, nice in (("early", "Early (Untrained)"), ("mid", "Mid (Imitation)"), ("final", final_label)):
             p = ROOT / folder / "progression_replays" / f"{model_slug}_engine_out_belly_landing_{stage}.json"
             u = _copy_if(p, f"prog_{model_slug}_boss_{stage}.json")
             if u:
@@ -133,7 +134,7 @@ def main() -> None:
         if len(files) >= 2:
             presets.append({
                 "title": f"Progression: {pretty} on Boss Level",
-                "subtitle": "Early crash -> Mid -> Final engine-out belly landing (Seed 100)",
+                "subtitle": "Development seed 100 · Early, imitation and final checkpoints",
                 "files": files,
             })
 

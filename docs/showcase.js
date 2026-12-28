@@ -218,6 +218,8 @@ async function loadPreset(preset) {
       camFrames: item.data.metadata?.camera_frames || null,
       crashed: item.data.crashed,
       score: item.data.metadata?.score,
+      success: item.data.metadata?.success,
+      landing: item.data.metadata?.task === 'engine_out_belly_landing',
       state: frames[0],
     });
   });
@@ -317,7 +319,7 @@ function drawNoseHudOverlay(g, t) {
       camCtx.fillRect(4, h - 18, w - 8, 14);
       camCtx.fillStyle = '#4ade80';
       camCtx.font = 'bold 10px monospace';
-      camCtx.fillText(`YOLO LOCK  u=${u.toFixed(2)} v=${v.toFixed(2)} sz=${sz.toFixed(2)}`, 8, h - 8);
+      camCtx.fillText(`DETECTION  u=${u.toFixed(2)} v=${v.toFixed(2)} sz=${sz.toFixed(2)}`, 8, h - 8);
       camStatus.textContent = 'LOCKED';
       camStatus.style.color = '#4ade80';
     } else {
@@ -363,7 +365,7 @@ function drawNoseHudOverlay(g, t) {
     return;
   }
 
-  camStatus.textContent = 'LIVE FPV';
+  camStatus.textContent = 'REPLAY FPV';
   camStatus.style.color = '#38bdf8';
   camCtx.fillStyle = 'rgba(6,10,18,0.62)';
   camCtx.fillRect(4, h - 18, w - 8, 14);
@@ -407,34 +409,41 @@ async function initUI() {
 
   try {
     const lb = await (await fetch('./data/leaderboard.json' + bust)).json();
-    const rows = lb.models.map(m => {
-      if (m.status !== 'evaluated') {
-        return `<tr><td><b>${m.model_name.replace('Training Claude code', 'Opus 5.6')}</b></td><td colspan="6" class="tag-bad">${m.status}</td></tr>`;
-      }
-      const t = m.tier1_test.tasks;
-      const c1 = m.tier1_test.composite_score.toFixed(1);
-      const c2 = m.tier2_ood.composite_score.toFixed(1);
-      return `<tr>
-        <td><b>${m.model_name}</b></td>
-        <td>${t.catapult_cruise_wind.mean_score.toFixed(1)}</td>
-        <td>${t.visual_gate_slalom.mean_score.toFixed(1)}</td>
-        <td>${t.visual_intercept.mean_score.toFixed(1)}</td>
-        <td>${t.engine_out_belly_landing.mean_score.toFixed(1)}</td>
-        <td class="tag-ok">${c1}</td>
-        <td class="tag-warn">${c2}</td>
-      </tr>`;
-    }).join('');
-    document.getElementById('board').innerHTML = `
-      <table>
-        <thead><tr><th>Model</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T1/400</th><th>OOD</th></tr></thead>
+    const displayName = name => name === 'Training Claude code' ? 'Opus 5.6'
+      : name === 'Astra 6.3' ? 'Astra 6.3 V2' : name;
+    function tierTable(key, title) {
+      const landingRates = [];
+      const rows = lb.models.map(m => {
+        const name = displayName(m.model_name);
+        const tier = m[key];
+        if (m.status !== 'evaluated' || !tier) {
+          return `<tr><td>${name}</td><td colspan="5">Not evaluated</td></tr>`;
+        }
+        const t = tier.tasks;
+        const landing = t.engine_out_belly_landing;
+        landingRates.push(`${name} · ${Math.round(100 * landing.success_rate)}% in-zone · ${Math.round(100 * landing.crash_rate)}% crash`);
+        return `<tr><td><b>${name}</b></td>
+          <td>${t.catapult_cruise_wind.mean_score.toFixed(2)}</td>
+          <td>${t.visual_gate_slalom.mean_score.toFixed(2)}</td>
+          <td>${t.visual_intercept.mean_score.toFixed(2)}</td>
+          <td>${landing.mean_score.toFixed(2)}</td>
+          <td class="tag-ok">${tier.composite_score.toFixed(2)}</td></tr>`;
+      }).join('');
+      return `<table>
+        <caption>${title}</caption>
+        <thead><tr><th>Submission</th><th>Cruise</th><th>Slalom</th><th>Intercept</th><th>Engine-out</th><th>/400</th></tr></thead>
         <tbody>${rows}</tbody>
-      </table>`;
+      </table><div class="note"><b>Engine-out outcomes</b><br>${landingRates.join('<br>')}</div>`;
+    }
+    document.getElementById('board').innerHTML =
+      tierTable('tier1_test', 'Tier 1 · Held-out evaluation · 20 flights per task') +
+      tierTable('tier2_ood', 'Tier 2 · Shifted stress test · 10 flights per task');
 
     const dfEl = document.getElementById('dogfight-box');
     let dfHtml = '';
     try {
       const champ = await (await fetch('./data/awrasx_championship.json' + bust)).json();
-      dfHtml += `<div style="margin-bottom:5px"><b>AWRAS-X Head-On (Neutral):</b> <span class="tag-warn">${champ.model_b} ${champ.wins_b} – ${champ.wins_a} ${champ.model_a}</span> (fast-opening quick-draw!)</div>`;
+      dfHtml += `<div style="margin-bottom:5px"><b>AWRAS-X Head-On (Neutral):</b> <span class="tag-warn">${champ.model_b} ${champ.wins_b} – ${champ.wins_a} ${champ.model_a}</span> (${champ.draws} draws)</div>`;
     } catch {}
     try {
       const turn = await (await fetch('./data/awrasx_turning.json' + bust)).json();
@@ -442,11 +451,15 @@ async function initUI() {
     } catch {}
     if (lb.dogfights && lb.dogfights.length) {
       const d = lb.dogfights[0];
-      dfHtml += `<b>AWRAS 1.3 Zero-Shot:</b> ${d.model_a} ${d.wins_a} – ${d.wins_b} ${d.model_b} (${d.draws} draws)`;
+      const crashes = name => d.matches.filter(r => r.reason === 'mutual_crash' ||
+        (r.reason === 'opponent_crash' && r.winner !== name)).length;
+      dfHtml += `<b>AWRAS 1.3 exhibition · ${d.rounds} rounds · ${d.draws} draws</b><br>
+        ${displayName(d.model_a)} · Wins ${d.wins_a} · Crashes ${crashes(d.model_a)}<br>
+        ${displayName(d.model_b)} · Wins ${d.wins_b} · Crashes ${crashes(d.model_b)}`;
     }
     dfEl.innerHTML = dfHtml || 'Pending championship.';
   } catch {
-    document.getElementById('board').innerHTML = '<div class="note">Final blind test leaderboard pending.</div>';
+    document.getElementById('board').innerHTML = '<div class="note">Leaderboard unavailable.</div>';
   }
 }
 
@@ -494,7 +507,10 @@ function animate(ts) {
         const hpCol = hp <= 25 ? '#f87171' : hp <= 50 ? '#fbbf24' : '#4ade80';
         extra = `<div style="margin-top:3px"><span style="color:${hpCol}">HP ${hp.toFixed(0)}</span> · HEAT ${heat}%<div style="height:4px;background:#1e293b;border-radius:2px;margin-top:2px"><div style="height:100%;width:${hp}%;background:${hpCol};border-radius:2px"></div></div></div>`;
       }
-      const sc = typeof g.score === 'number' ? ` · ${g.score.toFixed(1)}` : '';
+      const sc = typeof g.score === 'number' ? ` · ${g.score.toFixed(2)} pts` : '';
+      if (g.landing && typeof g.success === 'boolean') {
+        extra += `<br>Outcome · ${g.crashed ? 'Crash' : g.success ? 'In-zone landing' : 'In-zone goal missed'}`;
+      }
       html += `<div class="tcard" style="border-left-color:${g.color}"><b style="color:${g.color}">${g.label}${sc}</b><br>ALT ${s.p[2].toFixed(1)}m · SPD ${s.v.toFixed(1)}m/s<br>AoA ${s.aoa.toFixed(1)}° · THR ${(s.thr * 100).toFixed(0)}%${extra}</div>`;
     });
     telemEl.innerHTML = html;
